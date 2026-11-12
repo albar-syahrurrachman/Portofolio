@@ -1,0 +1,36 @@
+---
+title: "Membangun Aplikasi Skalabel dengan Laravel dan Flutter"
+publishedAt: "2024-11-01"
+summary: "Catatan rekayasa perangkat lunak dalam merancang arsitektur backend RESTful API yang efisien untuk aplikasi mobile cross-platform."
+author: "Albar Syahrurrachman"
+tags: ["laravel", "flutter", "fullstack", "mobile"]
+---
+
+# Membangun Aplikasi Skalabel dengan Laravel dan Flutter
+
+Dalam pengembangan produk digital modern, kecepatan iterasi dan keandalan sistem adalah dua faktor yang harus berjalan beriringan. Kombinasi **Laravel** sebagai backend RESTful API dan **Flutter** sebagai kerangka kerja mobile cross-platform memberikan sinergi yang sangat kokoh.
+
+## 1. Desain RESTful API yang Terstruktur
+
+Menggunakan Laravel memungkinkan penerapan pola arsitektur yang bersih, mulai dari *Form Request Validation*, *Resource Transformers*, hingga *Database Transactions* yang menjamin konsistensi data finansial maupun pesanan logistik.
+
+```php
+public function store(OrderRequest $request): JsonResponse
+{
+    $order = DB::transaction(function () use ($request) {
+        return $this->orderService->createOrder($request->validated());
+    });
+
+    return (new OrderResource($order))
+        ->response()
+        ->setStatusCode(Response::HTTP_CREATED);
+}
+```
+
+## 2. Pengelolaan State pada Flutter
+
+Pada sisi mobile client, isolasi logika bisnis dengan pola State Management (seperti BLoC atau Riverpod) memastikan antarmuka tetap responsif (60fps) dan mempermudah unit testing.
+
+## Kesimpulan
+
+Integrasi yang matang antara backend yang teruji dan antarmuka mobile yang presisi memungkinkan kita menghasilkan produk yang tidak hanya stabil, namun juga memberikan pengalaman terbaik bagi pengguna.

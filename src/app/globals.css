@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    /* Mode Terang: Latar #FAFAFA, Card #F4F4F5, Utama Navy #0B1F3A, Aksen Emas #B89B5E */
+    --background: 0 0% 98%;
+    --foreground: 214 68% 13.5%;
+    --card: 240 5% 96%;
+    --card-foreground: 214 68% 13.5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 68% 13.5%;
+    --primary: 214 68% 13.5%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 5% 92%;
+    --secondary-foreground: 214 68% 13.5%;
+    --muted: 240 5% 92%;
+    --muted-foreground: 215 25% 42%;
+    --accent: 41 38% 54.5%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 41 38% 54.5%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Mode Gelap: Latar #0A0A0B, Card Navy #0B1F3A, Utama Emas #B89B5E, Teks #FAFAFA */
+    --background: 240 5% 4.1%;
+    --foreground: 0 0% 98%;
+    --card: 214 68% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 214 68% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 41 38% 54.5%;
+    --primary-foreground: 214 68% 13.5%;
+    --secondary: 214 45% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 214 30% 16%;
+    --muted-foreground: 214 15% 65%;
+    --accent: 41 38% 54.5%;
+    --accent-foreground: 214 68% 13.5%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 30% 18%;
+    --input: 214 30% 18%;
+    --ring: 41 38% 54.5%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-accent/30 selection:text-foreground;
+  }
+}
