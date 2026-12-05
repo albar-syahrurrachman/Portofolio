@@ -30,45 +30,50 @@ const AboutSection = ({ hasProfilePhoto = false }: AboutSectionProps) => {
         className="mb-12"
       />
 
-      {/* Dua kolom di desktop: teks di kiri, foto di kanan dengan tinggi sejajar; satu kolom di mobile */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch mb-12">
-        <div className="md:col-span-7 p-6 md:p-8 rounded-2xl border border-border bg-card shadow-sm flex flex-col justify-between gap-6">
-          <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
-            <span className="inline-block text-xs font-mono uppercase tracking-wider text-accent">
-              {t("eyebrow")}
-            </span>
-            <p>
-              {t("bio1Prefix")}{" "}
-              <span className="text-foreground font-semibold">
-                {PROFILE.name}
+      {/* Dua kolom di desktop: teks di kiri, foto berbingkai di kanan; sejajar tinggi */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch mb-10">
+        <div className="md:col-span-7 flex">
+          <div className="w-full p-6 md:p-8 rounded-2xl border border-border bg-card flex flex-col justify-between shadow-sm">
+            <div>
+              <span className="inline-block text-xs font-mono uppercase tracking-wider text-accent mb-4">
+                {t("eyebrow")}
               </span>
-              . {t("bio1Suffix")}
-            </p>
-            <p>{t("bio2")}</p>
-            <p>{t("bio3")}</p>
-          </div>
-
-          <div className="pt-5 border-t border-border/60 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-surface px-3 py-2.5">
-              <MapPin className="w-4 h-4 text-accent shrink-0" />
-              <div className="min-w-0">
-                <p className="text-[11px] font-mono text-muted-foreground">
-                  {t("locationLabel")}
+              <div className="text-sm sm:text-base text-muted-foreground leading-relaxed space-y-4">
+                <p>
+                  {t("bio1Prefix")}{" "}
+                  <span className="text-foreground font-semibold">
+                    {PROFILE.name}
+                  </span>
+                  . {t("bio1Suffix")}
                 </p>
-                <p className="font-medium text-foreground truncate">
-                  {PROFILE.location}
-                </p>
+                <p>{t("bio2")}</p>
+                <p>{t("bio3")}</p>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-surface px-3 py-2.5">
-              <Languages className="w-4 h-4 text-accent shrink-0" />
-              <div className="min-w-0">
-                <p className="text-[11px] font-mono text-muted-foreground">
-                  {t("languagesLabel")}
-                </p>
-                <p className="font-medium text-foreground truncate">
-                  {PROFILE.languages[locale].join(", ")}
-                </p>
+
+            <div className="pt-5 mt-6 border-t border-border/70 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="flex items-center gap-3 rounded-lg border border-border/60 bg-surface/80 px-3.5 py-2.5">
+                <MapPin className="w-4 h-4 text-accent shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                    {t("locationLabel")}
+                  </p>
+                  <p className="text-xs sm:text-sm font-medium text-foreground truncate">
+                    {PROFILE.location}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-lg border border-border/60 bg-surface/80 px-3.5 py-2.5">
+                <Languages className="w-4 h-4 text-accent shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                    {t("languagesLabel")}
+                  </p>
+                  <p className="text-xs sm:text-sm font-medium text-foreground truncate">
+                    {PROFILE.languages[locale].join(", ")}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -77,22 +82,22 @@ const AboutSection = ({ hasProfilePhoto = false }: AboutSectionProps) => {
         <div className="md:col-span-5 flex">
           {/* TODO: Pastikan foto profil tersedia di public/images/albar.jpg */}
           {showPhoto ? (
-            <div className="w-full max-w-[360px] md:max-w-none mx-auto flex flex-col rounded-2xl border border-border bg-card p-3 shadow-sm">
-              <div className="relative flex-1 min-h-[320px] sm:min-h-[360px] rounded-xl overflow-hidden bg-surface border border-border/60">
+            <div className="w-full rounded-2xl border border-border bg-card p-3 shadow-sm flex flex-col justify-between">
+              <div className="relative w-full flex-1 min-h-[320px] rounded-xl overflow-hidden bg-surface border border-border/60">
                 <Image
                   src={PROFILE.photo.path}
                   alt={t("photoAlt")}
                   fill
-                  sizes="(max-width: 768px) 360px, 400px"
+                  sizes="(max-width: 768px) 100vw, 380px"
                   className="object-cover object-top"
                   onError={() => setImgError(true)}
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 via-black/10 to-transparent dark:from-black/55 dark:via-black/20"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 via-black/10 to-transparent dark:from-black/55"
                 />
               </div>
-              <div className="pt-3 px-1.5 pb-1 flex items-center justify-between gap-2">
+              <div className="pt-3 px-1 flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-foreground truncate">
                     {PROFILE.name}
@@ -101,17 +106,17 @@ const AboutSection = ({ hasProfilePhoto = false }: AboutSectionProps) => {
                     {PROFILE.role}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-surface text-[11px] font-mono text-muted-foreground shrink-0">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground bg-surface border border-border rounded-md px-2 py-1 shrink-0">
                   <span
                     className="w-1.5 h-1.5 rounded-full bg-emerald-500"
                     aria-hidden="true"
                   />
-                  {t("availableShort")}
+                  ID / EN
                 </span>
               </div>
             </div>
           ) : (
-            <div className="w-full max-w-[360px] md:max-w-none mx-auto min-h-[340px] rounded-2xl border border-border bg-card flex flex-col items-center justify-center p-6 text-center shadow-sm">
+            <div className="w-full min-h-[360px] rounded-2xl border border-border bg-card flex flex-col items-center justify-center p-6 text-center shadow-sm">
               <div className="relative w-32 h-32 mb-4 flex items-center justify-center">
                 <Image
                   src="/logo/monogram-light.png"

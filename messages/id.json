@@ -37,29 +37,28 @@
   },
   "about": {
     "title": "Tentang Saya",
-    "desc": "Latar belakang akademis, pendekatan rekayasa perangkat lunak, dan fokus pengembangan sistem.",
-    "eyebrow": "Profil & Pendekatan Kerja",
-    "locationLabel": "Lokasi",
-    "languagesLabel": "Bahasa",
-    "availableShort": "Tersedia",
+    "desc": "Latar belakang akademis dan fokus rekayasa perangkat lunak.",
     "cards": {
       "coreStack": {
         "title": "Stack Utama",
-        "description": "Berpengalaman membangun aplikasi web, REST API, dan aplikasi mobile menggunakan Laravel, PHP, Node.js, Flutter, Kotlin/Jetpack Compose, serta basis data MySQL dan PostgreSQL."
+        "description": "Fokus pada pengembangan aplikasi dengan ekosistem Laravel, Flutter, Kotlin, PHP, dan basis data MySQL."
       },
       "education": {
         "title": "Pendidikan Formal",
-        "description": "Sistem Informasi (S1), Universitas Terbuka, sedang menempuh. Memperkuat fondasi analisis sistem, pemodelan data, dan rekayasa perangkat lunak terstruktur."
+        "description": "Sistem Informasi (S1), Universitas Terbuka, sedang menempuh."
       },
       "projectsFocus": {
         "title": "Pengembangan Proyek",
-        "description": "Terbiasa merancang sistem secara end-to-end mulai dari perancangan basis data, API backend, hingga antarmuka mobile untuk menyelesaikan kebutuhan operasional nyata."
+        "description": "Pengembangan proyek aplikasi mandiri yang berorientasi pada penyelesaian kebutuhan operasional nyata."
       }
     },
+    "eyebrow": "Profil Singkat",
     "bio1Prefix": "Nama saya",
-    "bio1Suffix": "Saya adalah Full-Stack & Mobile Developer yang berfokus pada perancangan dan pembangunan sistem perangkat lunak end-to-end untuk kebutuhan bisnis maupun operasional nyata.",
-    "bio2": "Dalam setiap pengembangan, saya menggabungkan arsitektur backend yang terstruktur (Laravel, PHP, Node.js, MySQL) dengan antarmuka aplikasi mobile (Flutter, Kotlin/Jetpack Compose) serta web modern (TypeScript, React, Next.js). Fokus utama saya adalah memastikan alur data tetap konsisten, API mudah dirawat, dan pengalaman pengguna terasa cepat serta jelas.",
-    "bio3": "Selain menempuh studi Sistem Informasi (S1) di Universitas Terbuka dan berkontribusi di PT Gusti Global Group, saya juga membangun berbagai sistem mandiri seperti platform marketplace pengantaran, aplikasi transaksi koperasi, hingga aplikasi reservasi tiket yang mengutamakan keandalan proses bisnis.",
+    "bio1Suffix": "Saya adalah pengembang perangkat lunak yang berfokus pada perancangan dan pengembangan sistem full-stack serta aplikasi mobile secara end-to-end.",
+    "bio2": "Melalui kombinasi pengembangan backend terstruktur (Laravel, PHP, Node.js) dan antarmuka aplikasi mobile modern (Flutter, Kotlin Jetpack Compose), saya membangun perangkat lunak yang menghubungkan logika bisnis, keandalan basis data, dan pengalaman pengguna yang nyaman digunakan.",
+    "bio3": "Dalam setiap proyek, saya mengutamakan arsitektur API yang bersih, struktur data yang terorganisasi dengan baik, serta kode yang mudah dipelihara agar sistem tetap stabil saat digunakan untuk kebutuhan operasional nyata.",
+    "locationLabel": "Lokasi",
+    "languagesLabel": "Bahasa",
     "photoAlt": "Foto profil Albar Syahrurrachman",
     "photoPlaceholder": "Foto profil belum tersedia"
   },
