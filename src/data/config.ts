@@ -1,16 +1,13 @@
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://albar-portofolio.netlify.app";
+import { PROFILE, SITE_URL } from "./profile";
 
 const config = {
-  title: "Albar Syahrurrachman | Full-Stack & Mobile Developer",
+  title: `${PROFILE.name} | ${PROFILE.role}`,
   description: {
     long: "Full-Stack & Mobile Developer yang merancang dan membangun sistem perangkat lunak end-to-end — menghubungkan backend yang tangguh dengan aplikasi mobile yang responsif untuk menyelesaikan masalah operasional nyata.",
-    short:
-      "Portofolio profesional Albar Syahrurrachman, Full-Stack & Mobile Developer.",
+    short: `Portofolio profesional ${PROFILE.name}, ${PROFILE.role}.`,
   },
   keywords: [
-    "Albar Syahrurrachman",
+    PROFILE.name,
     "Albar",
     "Full-Stack Developer",
     "Mobile Developer",
@@ -19,9 +16,9 @@ const config = {
     "Kotlin",
     "PHP",
   ],
-  author: "Albar Syahrurrachman",
-  email: "TODO_EMAIL@example.com", // TODO: Ganti dengan alamat email asli Anda
-  whatsapp: "", // TODO: Isi nomor WhatsApp format internasional tanpa +, misal 6281234567890
+  author: PROFILE.name,
+  email: PROFILE.email,
+  whatsapp: PROFILE.whatsapp.number,
   site: SITE_URL,
 
   get ogImg() {
@@ -29,10 +26,10 @@ const config = {
   },
   social: {
     twitter: "",
-    linkedin: "", // TODO: Isi dengan URL LinkedIn Anda
-    instagram: "", // TODO: Isi dengan URL Instagram Anda
+    linkedin: PROFILE.social.linkedin,
+    instagram: "",
     facebook: "",
-    github: "", // TODO: Isi dengan URL GitHub Anda
+    github: PROFILE.social.github,
   },
 };
 

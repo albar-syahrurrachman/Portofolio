@@ -8,19 +8,25 @@ import { useLocale, useTranslations } from "next-intl";
 import { Download, Mail, MessageSquare } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { Button } from "../ui/button";
-import { config } from "@/data/config";
+import { PROFILE } from "@/data/profile";
+import type { Locale } from "@/i18n/routing";
 import SectionWrapper from "../ui/section-wrapper";
 import { cn } from "@/lib/utils";
 
-const HeroSection = () => {
-  const t = useTranslations("hero");
-  const locale = useLocale();
-  // TODO: Tambahkan file public/cv/cv-id.pdf dan public/cv/cv-en.pdf
-  const cvHref = `/cv/cv-${locale}.pdf`;
+interface HeroSectionProps {
+  cvAvailable?: Record<Locale, boolean>;
+}
 
-  const hasGithub = Boolean(config.social.github?.trim());
-  const hasLinkedin = Boolean(config.social.linkedin?.trim());
-  const hasEmail = Boolean(config.email?.trim());
+const HeroSection = ({ cvAvailable }: HeroSectionProps) => {
+  const t = useTranslations("hero");
+  const locale = useLocale() as Locale;
+  // TODO: Pastikan file CV tersedia di public/cv/cv-id.pdf dan public/cv/cv-en.pdf
+  const cvHref = PROFILE.cv.paths[locale] ?? PROFILE.cv.paths.id;
+  const isCvAvailable = cvAvailable ? Boolean(cvAvailable[locale]) : false;
+
+  const hasGithub = Boolean(PROFILE.social.github?.trim());
+  const hasLinkedin = Boolean(PROFILE.social.linkedin?.trim());
+  const hasEmail = Boolean(PROFILE.email?.trim());
 
   return (
     <SectionWrapper
@@ -45,7 +51,7 @@ const HeroSection = () => {
             </div>
 
             <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground mb-3">
-              {config.author}
+              {PROFILE.name}
             </h1>
 
             <p className="text-lg sm:text-xl font-medium text-accent mb-4 font-mono">
@@ -68,29 +74,43 @@ const HeroSection = () => {
                 </Button>
               </Link>
 
-              <a
-                href={cvHref}
-                download={`CV-Albar-Syahrurrachman-${locale.toUpperCase()}.pdf`}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={t("cvTodo")}
-              >
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="min-w-[168px] flex items-center justify-center gap-2 border-border hover:border-accent"
+              {isCvAvailable ? (
+                <a
+                  href={cvHref}
+                  download={PROFILE.cv.downloadFilename[locale]}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <Download className="w-4 h-4" />
-                  {t("ctaCv")}
-                </Button>
-              </a>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="min-w-[168px] flex items-center justify-center gap-2 border-border hover:border-accent"
+                  >
+                    <Download className="w-4 h-4" />
+                    {t("ctaCv")}
+                  </Button>
+                </a>
+              ) : (
+                <span title={t("cvComingSoon")} className="inline-block">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    disabled
+                    aria-label={`${t("ctaCv")} — ${t("cvComingSoon")}`}
+                    className="min-w-[168px] flex items-center justify-center gap-2 border-border"
+                  >
+                    <Download className="w-4 h-4" />
+                    {t("ctaCv")}
+                  </Button>
+                </span>
+              )}
             </div>
 
             {/* Baris link ikon: GitHub, LinkedIn, Email */}
             <div className="flex items-center gap-2">
-              {hasGithub ? (
+              {hasGithub && (
                 <Link
-                  href={config.social.github}
+                  href={PROFILE.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t("githubLabel")}
@@ -99,21 +119,11 @@ const HeroSection = () => {
                     <SiGithub className="w-5 h-5 text-foreground" />
                   </Button>
                 </Link>
-              ) : (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  disabled
-                  aria-label={`${t("githubLabel")} (TODO)`}
-                  title="TODO: Isi URL GitHub di src/data/config.ts"
-                >
-                  <SiGithub className="w-5 h-5 text-muted-foreground" />
-                </Button>
               )}
 
-              {hasLinkedin ? (
+              {hasLinkedin && (
                 <Link
-                  href={config.social.linkedin}
+                  href={PROFILE.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t("linkedinLabel")}
@@ -122,21 +132,11 @@ const HeroSection = () => {
                     <SiLinkedin className="w-5 h-5 text-foreground" />
                   </Button>
                 </Link>
-              ) : (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  disabled
-                  aria-label={`${t("linkedinLabel")} (TODO)`}
-                  title="TODO: Isi URL LinkedIn di src/data/config.ts"
-                >
-                  <SiLinkedin className="w-5 h-5 text-muted-foreground" />
-                </Button>
               )}
 
               {hasEmail && (
                 <a
-                  href={`mailto:${config.email}`}
+                  href={`mailto:${PROFILE.email}`}
                   aria-label={t("emailLabel")}
                 >
                   <Button variant="ghost" size="icon">

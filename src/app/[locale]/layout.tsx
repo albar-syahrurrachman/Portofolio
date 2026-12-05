@@ -130,11 +130,18 @@ export default async function LocaleLayout({
     name: config.author,
     jobTitle: "Full-Stack & Mobile Developer",
     description: tMeta("descriptionShort"),
+    email: config.email,
     url: `${config.site}/${locale}`,
     image: config.ogImg,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Ciamis",
+      addressRegion: "Jawa Barat",
+      addressCountry: "ID",
+    },
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "Universitas Terbuka (UPBJJ-UT Bandung)",
+      name: "Universitas Terbuka (Bandung)",
     },
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };

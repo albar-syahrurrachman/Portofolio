@@ -2,15 +2,24 @@
 
 import React from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import SectionWrapper from "../ui/section-wrapper";
 import { SectionHeader } from "./section-header";
 import { Card, CardContent } from "@/components/ui/card";
-import { Code2, GraduationCap, Briefcase } from "lucide-react";
-import { config } from "@/data/config";
+import { Code2, GraduationCap, Briefcase, MapPin, Languages } from "lucide-react";
+import { PROFILE } from "@/data/profile";
+import type { Locale } from "@/i18n/routing";
 
-const AboutSection = () => {
+interface AboutSectionProps {
+  hasProfilePhoto?: boolean;
+}
+
+const AboutSection = ({ hasProfilePhoto = false }: AboutSectionProps) => {
   const t = useTranslations("about");
+  const locale = useLocale() as Locale;
+  const [imgError, setImgError] = React.useState(false);
+
+  const showPhoto = hasProfilePhoto && !imgError;
 
   return (
     <SectionWrapper id="about" className="w-full max-w-5xl mx-auto py-20 px-6">
@@ -27,36 +36,60 @@ const AboutSection = () => {
           <p>
             {t("bio1Prefix")}{" "}
             <span className="text-foreground font-semibold">
-              {config.author}
+              {PROFILE.name}
             </span>
             . {t("bio1Suffix")}
           </p>
           <p>{t("bio2")}</p>
+
+          <div className="pt-2 border-t border-border/60 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-accent shrink-0" />
+              {PROFILE.location}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Languages className="w-3.5 h-3.5 text-accent shrink-0" />
+              {PROFILE.languages[locale].join(", ")}
+            </span>
+          </div>
         </div>
 
         <div className="md:col-span-5 flex justify-center">
-          {/* TODO: Ganti placeholder monogram dengan foto profesional di public/images/profile.jpg */}
-          <div className="w-full max-w-[300px] aspect-[4/5] rounded-2xl border border-border bg-card flex flex-col items-center justify-center p-6 text-center shadow-sm">
-            <div className="relative w-32 h-32 mb-4 flex items-center justify-center">
+          {/* TODO: Pastikan foto profil tersedia di public/images/albar.jpg */}
+          {showPhoto ? (
+            <div className="relative w-full max-w-[300px] aspect-[4/5] rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
               <Image
-                src="/logo/monogram-light.png"
+                src={PROFILE.photo.path}
                 alt={t("photoAlt")}
-                width={128}
-                height={128}
-                className="dark:hidden object-contain"
-              />
-              <Image
-                src="/logo/monogram-dark.png"
-                alt={t("photoAlt")}
-                width={128}
-                height={128}
-                className="hidden dark:block object-contain"
+                fill
+                sizes="(max-width: 768px) 300px, 300px"
+                className="object-cover"
+                onError={() => setImgError(true)}
               />
             </div>
-            <span className="text-xs font-mono text-muted-foreground border border-dashed border-border rounded-md px-3 py-1.5">
-              {t("photoTodo")}
-            </span>
-          </div>
+          ) : (
+            <div className="w-full max-w-[300px] aspect-[4/5] rounded-2xl border border-border bg-card flex flex-col items-center justify-center p-6 text-center shadow-sm">
+              <div className="relative w-32 h-32 mb-4 flex items-center justify-center">
+                <Image
+                  src="/logo/monogram-light.png"
+                  alt={t("photoAlt")}
+                  width={128}
+                  height={128}
+                  className="dark:hidden object-contain"
+                />
+                <Image
+                  src="/logo/monogram-dark.png"
+                  alt={t("photoAlt")}
+                  width={128}
+                  height={128}
+                  className="hidden dark:block object-contain"
+                />
+              </div>
+              <span className="text-xs font-mono text-muted-foreground border border-dashed border-border rounded-md px-3 py-1.5">
+                {t("photoPlaceholder")}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

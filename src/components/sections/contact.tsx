@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Mail, MessageCircle, ExternalLink } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import {
@@ -12,20 +12,20 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import ContactForm from "../ContactForm";
-import { config } from "@/data/config";
+import { PROFILE, getWhatsAppUrl } from "@/data/profile";
+import type { Locale } from "@/i18n/routing";
 import { SectionHeader } from "./section-header";
 import SectionWrapper from "../ui/section-wrapper";
 
 const ContactSection = () => {
   const t = useTranslations("contact");
+  const locale = useLocale() as Locale;
 
-  const hasWhatsapp = Boolean(config.whatsapp?.trim());
-  const hasLinkedin = Boolean(config.social.linkedin?.trim());
-  const hasGithub = Boolean(config.social.github?.trim());
+  const hasWhatsapp = Boolean(PROFILE.whatsapp.number?.trim());
+  const hasLinkedin = Boolean(PROFILE.social.linkedin?.trim());
+  const hasGithub = Boolean(PROFILE.social.github?.trim());
 
-  const whatsappHref = hasWhatsapp
-    ? `https://wa.me/${config.whatsapp.replace(/[^0-9]/g, "")}`
-    : "";
+  const whatsappHref = hasWhatsapp ? getWhatsAppUrl(locale) : "";
 
   return (
     <SectionWrapper id="contact" className="py-20 max-w-5xl mx-auto px-6">
@@ -48,7 +48,7 @@ const ContactSection = () => {
           <CardContent className="space-y-3">
             {/* Email */}
             <a
-              href={`mailto:${config.email}`}
+              href={`mailto:${PROFILE.email}`}
               className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-surface hover:border-accent transition-colors group"
             >
               <div className="flex items-center gap-3 min-w-0">
@@ -60,19 +60,20 @@ const ContactSection = () => {
                     {t("emailLabelDirect")}
                   </p>
                   <p className="text-sm font-medium text-foreground truncate group-hover:text-accent transition-colors">
-                    {config.email}
+                    {PROFILE.email}
                   </p>
                 </div>
               </div>
               <ExternalLink className="w-4 h-4 text-muted-foreground shrink-0 group-hover:text-accent transition-colors" />
             </a>
 
-            {/* WhatsApp */}
+            {/* WhatsApp (tombol Chat WhatsApp tanpa menampilkan nomor sebagai teks) */}
             {hasWhatsapp ? (
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={t("whatsappCta")}
                 className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-surface hover:border-accent transition-colors group"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -84,7 +85,7 @@ const ContactSection = () => {
                       {t("whatsappLabel")}
                     </p>
                     <p className="text-sm font-medium text-foreground truncate group-hover:text-accent transition-colors">
-                      +{config.whatsapp.replace(/[^0-9]/g, "")}
+                      {t("whatsappCta")}
                     </p>
                   </div>
                 </div>
@@ -112,7 +113,7 @@ const ContactSection = () => {
             {/* LinkedIn */}
             {hasLinkedin ? (
               <a
-                href={config.social.linkedin}
+                href={PROFILE.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-surface hover:border-accent transition-colors group"
@@ -126,7 +127,7 @@ const ContactSection = () => {
                       {t("linkedinLabel")}
                     </p>
                     <p className="text-sm font-medium text-foreground truncate group-hover:text-accent transition-colors">
-                      {config.author}
+                      {PROFILE.name}
                     </p>
                   </div>
                 </div>
@@ -154,7 +155,7 @@ const ContactSection = () => {
             {/* GitHub */}
             {hasGithub ? (
               <a
-                href={config.social.github}
+                href={PROFILE.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-surface hover:border-accent transition-colors group"
@@ -168,7 +169,7 @@ const ContactSection = () => {
                       {t("githubLabel")}
                     </p>
                     <p className="text-sm font-medium text-foreground truncate group-hover:text-accent transition-colors">
-                      {config.social.github.replace(/^https?:\/\/(www\.)?github\.com\//, "@")}
+                      {PROFILE.social.github.replace(/^https?:\/\/(www\.)?github\.com\//, "@")}
                     </p>
                   </div>
                 </div>
@@ -202,10 +203,10 @@ const ContactSection = () => {
             <CardDescription className="text-sm text-muted-foreground mt-1">
               {t("directEmailPrefix")}{" "}
               <a
-                href={`mailto:${config.email}`}
+                href={`mailto:${PROFILE.email}`}
                 className="font-medium text-foreground underline underline-offset-4 hover:text-accent transition-colors"
               >
-                {config.email}
+                {PROFILE.email}
               </a>
               .
             </CardDescription>

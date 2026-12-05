@@ -27,7 +27,7 @@
     "valueProposition": "Membangun sistem end-to-end, dari API backend hingga aplikasi mobile, untuk kebutuhan bisnis nyata.",
     "ctaDiscuss": "Diskusi Proyek",
     "ctaCv": "Unduh CV",
-    "cvTodo": "TODO: File CV belum tersedia",
+    "cvComingSoon": "Segera tersedia",
     "logoAlt": "Logo Albar Syahrurrachman",
     "githubLabel": "Profil GitHub",
     "linkedinLabel": "Profil LinkedIn",
@@ -43,7 +43,7 @@
       },
       "education": {
         "title": "Pendidikan Formal",
-        "description": "Sistem Informasi, UPBJJ-UT Bandung. Memperdalam pemahaman arsitektur sistem informasi dan rekayasa perangkat lunak."
+        "description": "Sistem Informasi (S1), Universitas Terbuka, sedang menempuh."
       },
       "projectsFocus": {
         "title": "Pengembangan Proyek",
@@ -53,8 +53,8 @@
     "bio1Prefix": "Nama saya",
     "bio1Suffix": "Saya adalah pengembang perangkat lunak yang berfokus pada pengembangan sistem full-stack dan aplikasi mobile.",
     "bio2": "Melalui kombinasi pengembangan backend terstruktur (Laravel, PHP) dan antarmuka aplikasi mobile (Flutter, Kotlin Jetpack Compose), saya merancang dan membangun sistem perangkat lunak end-to-end yang andal, efisien, dan berpusat pada kebutuhan fungsional pengguna.",
-    "photoAlt": "Foto profesional Albar Syahrurrachman",
-    "photoTodo": "TODO: Tambahkan foto profesional di public/images/profile.jpg"
+    "photoAlt": "Foto profil Albar Syahrurrachman",
+    "photoPlaceholder": "Foto profil belum tersedia"
   },
   "services": {
     "title": "Layanan",
@@ -111,20 +111,8 @@
     }
   },
   "experience": {
-    "title": "Pengalaman & Proyek Mandiri",
-    "desc": "Riwayat rekayasa perangkat lunak dan aplikasi mandiri.",
-    "items": {
-      "independent": {
-        "title": "Pengembang Perangkat Lunak",
-        "company": "Proyek Mandiri & Pengembangan Aplikasi",
-        "location": "Indonesia",
-        "points": [
-          "Mengembangkan Trolia — marketplace dan sistem pengantaran gas serta air minum (Laravel + Flutter).",
-          "Membangun Koperasi GAS — aplikasi simpan pinjam digital untuk manajemen transaksi anggota (PHP native + Flutter).",
-          "Mengembangkan Woosh — aplikasi mobile reservasi tiket kereta (Kotlin/Jetpack Compose + backend PHP)."
-        ]
-      }
-    }
+    "title": "Pengalaman Kerja",
+    "desc": "Pengalaman profesional di bidang teknologi informasi dan pengembangan perangkat lunak."
   },
   "projects": {
     "title": "Proyek Pilihan",
@@ -166,6 +154,8 @@
     "infoDesc": "Anda dapat menghubungi saya langsung melalui saluran berikut atau mengisi formulir di samping.",
     "emailLabelDirect": "Email",
     "whatsappLabel": "WhatsApp",
+    "whatsappCta": "Chat WhatsApp",
+    "whatsappSub": "Diskusi cepat melalui WhatsApp",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
     "todoContact": "TODO: Belum diisi",

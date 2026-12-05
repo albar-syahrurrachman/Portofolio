@@ -1,7 +1,9 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { EXPERIENCE, SkillNames, SKILLS, type Experience } from "@/data/constants";
+import { useLocale, useTranslations } from "next-intl";
+import { SkillNames, SKILLS } from "@/data/constants";
+import { PROFILE, type ExperienceItem } from "@/data/profile";
+import type { Locale } from "@/i18n/routing";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
@@ -27,7 +29,7 @@ const ExperienceSection = () => {
         />
 
         <div className="flex flex-col gap-6 relative">
-          {EXPERIENCE.map((exp, index) => (
+          {PROFILE.experiences.map((exp, index) => (
             <div key={exp.id} className="relative">
               <ExperienceCard experience={exp} index={index} />
             </div>
@@ -42,12 +44,15 @@ const ExperienceCard = ({
   experience,
   index,
 }: {
-  experience: Experience;
+  experience: ExperienceItem;
   index: number;
 }) => {
-  const t = useTranslations("experience");
-  const hasDates = experience.startDate || experience.endDate;
-  const points = t.raw(`items.${experience.id}.points`) as string[];
+  const locale = useLocale() as Locale;
+  const period = experience.period[locale];
+  // Sembunyikan poin yang masih bertanda TODO di tampilan publik
+  const visiblePoints = experience.points[locale].filter(
+    (point) => !point.trim().toUpperCase().startsWith("TODO")
+  );
 
   return (
     <motion.div
@@ -71,27 +76,28 @@ const ExperienceCard = ({
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1">
               <CardTitle className="text-xl font-bold tracking-tight">
-                {t(`items.${experience.id}.title`)}
+                {experience.position}
               </CardTitle>
               <div className="text-sm font-medium text-muted-foreground">
-                {t(`items.${experience.id}.company`)}
-                {` • ${t(`items.${experience.id}.location`)}`}
+                {experience.company}
+                {` • ${experience.location}`}
               </div>
             </div>
-            {hasDates && (
+            {period && (
               <div className="text-xs font-mono text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-md w-fit">
-                {experience.startDate}{" "}
-                {experience.endDate && `— ${experience.endDate}`}
+                {period}
               </div>
             )}
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground leading-relaxed">
-            {points.map((point, i) => (
-              <li key={i}>{point}</li>
-            ))}
-          </ul>
+          {visiblePoints.length > 0 && (
+            <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground leading-relaxed">
+              {visiblePoints.map((point, i) => (
+                <li key={i}>{point}</li>
+              ))}
+            </ul>
+          )}
 
           <div className="flex flex-wrap gap-2 pt-2">
             {experience.skills.map((skillName) => {

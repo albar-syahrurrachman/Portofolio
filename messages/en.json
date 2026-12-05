@@ -27,7 +27,7 @@
     "valueProposition": "Building end-to-end systems, from backend APIs to mobile apps, for real business needs.",
     "ctaDiscuss": "Discuss a Project",
     "ctaCv": "Download CV",
-    "cvTodo": "TODO: CV file not uploaded yet",
+    "cvComingSoon": "Coming soon",
     "logoAlt": "Albar Syahrurrachman Logo",
     "githubLabel": "GitHub Profile",
     "linkedinLabel": "LinkedIn Profile",
@@ -43,7 +43,7 @@
       },
       "education": {
         "title": "Formal Education",
-        "description": "Information Systems, UPBJJ-UT Bandung. Strengthening fundamentals in systems architecture and software engineering."
+        "description": "Bachelor's in Information Systems, Universitas Terbuka (in progress)."
       },
       "projectsFocus": {
         "title": "Project Delivery",
@@ -53,8 +53,8 @@
     "bio1Prefix": "My name is",
     "bio1Suffix": "I am a software developer focused on building full-stack systems and mobile applications.",
     "bio2": "By combining structured backend engineering (Laravel, PHP) with modern mobile interfaces (Flutter, Kotlin Jetpack Compose), I design and deliver end-to-end software that is reliable, efficient, and centered on practical user workflows.",
-    "photoAlt": "Professional portrait of Albar Syahrurrachman",
-    "photoTodo": "TODO: Add professional photo at public/images/profile.jpg"
+    "photoAlt": "Profile photo of Albar Syahrurrachman",
+    "photoPlaceholder": "Profile photo unavailable"
   },
   "services": {
     "title": "Services",
@@ -111,20 +111,8 @@
     }
   },
   "experience": {
-    "title": "Experience & Independent Projects",
-    "desc": "Software engineering history and independent applications.",
-    "items": {
-      "independent": {
-        "title": "Software Developer",
-        "company": "Independent Projects & Application Engineering",
-        "location": "Indonesia",
-        "points": [
-          "Built Trolia — an on-demand gas and water delivery marketplace (Laravel + Flutter).",
-          "Engineered Koperasi GAS — a digital savings and loan application for cooperative member transactions (native PHP + Flutter).",
-          "Developed Woosh — a native Android train ticketing app (Kotlin/Jetpack Compose + PHP backend)."
-        ]
-      }
-    }
+    "title": "Work Experience",
+    "desc": "Professional experience in information technology and software engineering."
   },
   "projects": {
     "title": "Featured Projects",
@@ -166,6 +154,8 @@
     "infoDesc": "Reach out directly through any of the channels below or send a message using the form.",
     "emailLabelDirect": "Email",
     "whatsappLabel": "WhatsApp",
+    "whatsappCta": "Chat WhatsApp",
+    "whatsappSub": "Quick discussion via WhatsApp",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
     "todoContact": "TODO: Not configured yet",
