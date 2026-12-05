@@ -37,24 +37,29 @@
   },
   "about": {
     "title": "About Me",
-    "desc": "Academic background and software engineering focus.",
+    "desc": "Academic background, software engineering approach, and end-to-end system delivery focus.",
+    "eyebrow": "Profile & Engineering Approach",
+    "locationLabel": "Location",
+    "languagesLabel": "Languages",
+    "availableShort": "Available",
     "cards": {
       "coreStack": {
         "title": "Core Stack",
-        "description": "Focused on building applications with the Laravel, Flutter, Kotlin, PHP, and MySQL ecosystem."
+        "description": "Experienced in building web applications, REST APIs, and mobile apps using Laravel, PHP, Node.js, Flutter, Kotlin/Jetpack Compose, along with MySQL and PostgreSQL databases."
       },
       "education": {
         "title": "Formal Education",
-        "description": "Bachelor's in Information Systems, Universitas Terbuka (in progress)."
+        "description": "Bachelor's in Information Systems, Universitas Terbuka (in progress). Strengthening fundamentals in systems analysis, data modeling, and structured software engineering."
       },
       "projectsFocus": {
         "title": "Project Delivery",
-        "description": "Developing independent software projects tailored to practical operational needs."
+        "description": "Focused on end-to-end product delivery — from database design and backend API architecture to responsive mobile interfaces built for practical operational workflows."
       }
     },
     "bio1Prefix": "My name is",
-    "bio1Suffix": "I am a software developer focused on building full-stack systems and mobile applications.",
-    "bio2": "By combining structured backend engineering (Laravel, PHP) with modern mobile interfaces (Flutter, Kotlin Jetpack Compose), I design and deliver end-to-end software that is reliable, efficient, and centered on practical user workflows.",
+    "bio1Suffix": "I am a Full-Stack & Mobile Developer focused on designing and building end-to-end software systems for real business and operational needs.",
+    "bio2": "Across every project, I combine structured backend engineering (Laravel, PHP, Node.js, MySQL) with cross-platform and native mobile interfaces (Flutter, Kotlin/Jetpack Compose) as well as modern web frontends (TypeScript, React, Next.js) — keeping data integrity, maintainable APIs, and clear user workflows at the center.",
+    "bio3": "Alongside pursuing a Bachelor's degree in Information Systems at Universitas Terbuka and working at PT Gusti Global Group, I have built independent systems ranging from on-demand delivery marketplaces and digital cooperative finance apps to mobile ticket reservation workflows.",
     "photoAlt": "Profile photo of Albar Syahrurrachman",
     "photoPlaceholder": "Profile photo unavailable"
   },
