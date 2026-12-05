@@ -31,7 +31,9 @@
     "logoAlt": "Logo Albar Syahrurrachman",
     "githubLabel": "Profil GitHub",
     "linkedinLabel": "Profil LinkedIn",
-    "emailLabel": "Kirim Email"
+    "emailLabel": "Salin Email & Buka Kontak",
+    "emailCopiedTitle": "Email Disalin",
+    "emailCopiedDesc": "Alamat email {email} telah disalin ke clipboard."
   },
   "about": {
     "title": "Tentang Saya",
@@ -153,6 +155,8 @@
     "infoTitle": "Informasi Kontak Langsung",
     "infoDesc": "Anda dapat menghubungi saya langsung melalui saluran berikut atau mengisi formulir di samping.",
     "emailLabelDirect": "Email",
+    "copyEmail": "Salin email",
+    "emailCopied": "Tersalin",
     "whatsappLabel": "WhatsApp",
     "whatsappCta": "Chat WhatsApp",
     "whatsappSub": "Diskusi cepat melalui WhatsApp",

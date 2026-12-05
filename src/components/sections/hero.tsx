@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Download, Mail, MessageSquare } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { Button } from "../ui/button";
+import { useToast } from "../ui/use-toast";
 import { PROFILE } from "@/data/profile";
 import type { Locale } from "@/i18n/routing";
 import SectionWrapper from "../ui/section-wrapper";
@@ -20,6 +21,7 @@ interface HeroSectionProps {
 const HeroSection = ({ cvAvailable }: HeroSectionProps) => {
   const t = useTranslations("hero");
   const locale = useLocale() as Locale;
+  const { toast } = useToast();
   // TODO: Pastikan file CV tersedia di public/cv/cv-id.pdf dan public/cv/cv-en.pdf
   const cvHref = PROFILE.cv.paths[locale] ?? PROFILE.cv.paths.id;
   const isCvAvailable = cvAvailable ? Boolean(cvAvailable[locale]) : false;
@@ -27,6 +29,27 @@ const HeroSection = ({ cvAvailable }: HeroSectionProps) => {
   const hasGithub = Boolean(PROFILE.social.github?.trim());
   const hasLinkedin = Boolean(PROFILE.social.linkedin?.trim());
   const hasEmail = Boolean(PROFILE.email?.trim());
+
+  const handleEmailClick = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      toast({
+        title: t("emailCopiedTitle"),
+        description: t("emailCopiedDesc", { email: PROFILE.email }),
+      });
+    } catch {
+      // Fallback: tetap arahkan ke section kontak jika clipboard tidak diizinkan
+    }
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      contactEl.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
+  };
 
   return (
     <SectionWrapper
@@ -135,14 +158,16 @@ const HeroSection = ({ cvAvailable }: HeroSectionProps) => {
               )}
 
               {hasEmail && (
-                <a
-                  href={`mailto:${PROFILE.email}`}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  type="button"
+                  onClick={handleEmailClick}
                   aria-label={t("emailLabel")}
+                  title={PROFILE.email}
                 >
-                  <Button variant="ghost" size="icon">
-                    <Mail className="w-5 h-5 text-foreground" />
-                  </Button>
-                </a>
+                  <Mail className="w-5 h-5 text-foreground" />
+                </Button>
               )}
             </div>
           </div>

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Mail, MessageCircle, ExternalLink } from "lucide-react";
+import { Check, Copy, Mail, MessageCircle, ExternalLink } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import {
   Card,
@@ -11,6 +11,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/use-toast";
 import ContactForm from "../ContactForm";
 import { PROFILE, getWhatsAppUrl } from "@/data/profile";
 import type { Locale } from "@/i18n/routing";
@@ -19,7 +21,24 @@ import SectionWrapper from "../ui/section-wrapper";
 
 const ContactSection = () => {
   const t = useTranslations("contact");
+  const tHero = useTranslations("hero");
   const locale = useLocale() as Locale;
+  const { toast } = useToast();
+  const [copiedEmail, setCopiedEmail] = React.useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      toast({
+        title: tHero("emailCopiedTitle"),
+        description: tHero("emailCopiedDesc", { email: PROFILE.email }),
+      });
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Abaikan jika akses clipboard ditolak browser
+    }
+  };
 
   const hasWhatsapp = Boolean(PROFILE.whatsapp.number?.trim());
   const hasLinkedin = Boolean(PROFILE.social.linkedin?.trim());
@@ -47,11 +66,11 @@ const ContactSection = () => {
           </CardHeader>
           <CardContent className="space-y-3">
             {/* Email */}
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border bg-surface hover:border-accent transition-colors group"
-            >
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center justify-between gap-2 p-3 rounded-lg border border-border bg-surface hover:border-accent transition-colors group">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="flex items-center gap-3 min-w-0 flex-1"
+              >
                 <div className="w-9 h-9 rounded-md bg-accent/10 text-accent flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
@@ -63,9 +82,23 @@ const ContactSection = () => {
                     {PROFILE.email}
                   </p>
                 </div>
-              </div>
-              <ExternalLink className="w-4 h-4 text-muted-foreground shrink-0 group-hover:text-accent transition-colors" />
-            </a>
+              </a>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={handleCopyEmail}
+                aria-label={copiedEmail ? t("emailCopied") : t("copyEmail")}
+                title={copiedEmail ? t("emailCopied") : t("copyEmail")}
+                className="h-8 w-8 shrink-0 text-muted-foreground hover:text-accent"
+              >
+                {copiedEmail ? (
+                  <Check className="w-4 h-4 text-accent" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </Button>
+            </div>
 
             {/* WhatsApp (tombol Chat WhatsApp tanpa menampilkan nomor sebagai teks) */}
             {hasWhatsapp ? (

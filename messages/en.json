@@ -31,7 +31,9 @@
     "logoAlt": "Albar Syahrurrachman Logo",
     "githubLabel": "GitHub Profile",
     "linkedinLabel": "LinkedIn Profile",
-    "emailLabel": "Send Email"
+    "emailLabel": "Copy Email & Go to Contact",
+    "emailCopiedTitle": "Email Copied",
+    "emailCopiedDesc": "Email address {email} has been copied to your clipboard."
   },
   "about": {
     "title": "About Me",
@@ -153,6 +155,8 @@
     "infoTitle": "Direct Contact Information",
     "infoDesc": "Reach out directly through any of the channels below or send a message using the form.",
     "emailLabelDirect": "Email",
+    "copyEmail": "Copy email",
+    "emailCopied": "Copied",
     "whatsappLabel": "WhatsApp",
     "whatsappCta": "Chat WhatsApp",
     "whatsappSub": "Quick discussion via WhatsApp",
