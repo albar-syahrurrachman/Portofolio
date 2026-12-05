@@ -1,22 +1,24 @@
-const footer: { title: string; href: string }[] = [
+import type { NavKey } from "../header/config";
+
+const footer: { key: NavKey; href: string }[] = [
   {
-    title: "Tentang",
+    key: "about",
     href: "/#about",
   },
   {
-    title: "Keahlian",
+    key: "skills",
     href: "/#skills",
   },
   {
-    title: "Pengalaman",
+    key: "experience",
     href: "/#experience",
   },
   {
-    title: "Proyek",
+    key: "projects",
     href: "/#projects",
   },
   {
-    title: "Kontak",
+    key: "contact",
     href: "/#contact",
   },
 ];

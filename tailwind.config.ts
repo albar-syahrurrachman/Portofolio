@@ -21,7 +21,6 @@ const config = {
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
-        serif: ["var(--font-serif)", "serif"],
         display: ["var(--font-sans)", "sans-serif"],
       },
       colors: {
@@ -29,17 +28,8 @@ const config = {
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
+        surface: "hsl(var(--surface))",
         foreground: "hsl(var(--foreground))",
-        navy: {
-          DEFAULT: "#0B1F3A",
-          light: "#163259",
-          dark: "#060F1D",
-        },
-        gold: {
-          DEFAULT: "#B89B5E",
-          light: "#D4BD86",
-          dark: "#8E7541",
-        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

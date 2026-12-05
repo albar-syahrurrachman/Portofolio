@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { flushSync } from "react-dom";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,51 +15,15 @@ export default function FunnyThemeToggle({
 }) {
   const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
+  const t = useTranslations("nav");
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
 
-  const toggleTheme = async (event?: React.MouseEvent) => {
+  const toggleTheme = () => {
     const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
-
-    // @ts-ignore
-    if (!document.startViewTransition || !event) {
-      setTheme(nextTheme);
-      return;
-    }
-
-    const { top, left, width, height } = (
-      event.currentTarget as HTMLElement
-    ).getBoundingClientRect();
-    const x = left + width / 2;
-    const y = top + height / 2;
-    const right = window.innerWidth - left;
-    const bottom = window.innerHeight - top;
-    const maxRadius = Math.hypot(Math.max(left, right), Math.max(top, bottom));
-
-    // @ts-ignore
-    const transition = document.startViewTransition(() => {
-      flushSync(() => {
-        setTheme(nextTheme);
-      });
-    });
-
-    await transition.ready;
-
-    document.documentElement.animate(
-      {
-        clipPath: [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${maxRadius}px at ${x}px ${y}px)`,
-        ],
-      },
-      {
-        duration: 400,
-        easing: "ease-in-out",
-        pseudoElement: "::view-transition-new(root)",
-      }
-    );
+    setTheme(nextTheme);
   };
 
   if (!mounted) {
@@ -67,10 +31,13 @@ export default function FunnyThemeToggle({
       <Button
         variant="ghost"
         size="icon"
-        className={cn("w-9 h-9 rounded-md", className)}
-        aria-label="Toggle theme"
+        className={cn(
+          "w-9 h-9 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          className
+        )}
+        aria-label={t("toggleTheme")}
       >
-        <span className="sr-only">Toggle theme</span>
+        <span className="sr-only">{t("toggleTheme")}</span>
       </Button>
     );
   }
@@ -79,16 +46,19 @@ export default function FunnyThemeToggle({
     <Button
       variant="ghost"
       size="icon"
-      className={cn("w-9 h-9 rounded-md text-foreground hover:bg-muted transition-colors", className)}
+      className={cn(
+        "w-9 h-9 rounded-md text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      )}
       onClick={toggleTheme}
-      aria-label="Toggle theme"
+      aria-label={t("toggleTheme")}
     >
       {resolvedTheme === "dark" ? (
-        <Sun className="h-4 w-4 transition-transform duration-300" />
+        <Sun className="h-4 w-4 transition-transform duration-200" />
       ) : (
-        <Moon className="h-4 w-4 transition-transform duration-300" />
+        <Moon className="h-4 w-4 transition-transform duration-200" />
       )}
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{t("toggleTheme")}</span>
     </Button>
   );
 }

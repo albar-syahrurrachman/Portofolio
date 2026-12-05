@@ -1,59 +1,114 @@
 "use client";
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import styles from "./style.module.scss";
-import { opacity, background } from "./anim";
-import Nav from "./nav";
+import { Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import FunnyThemeToggle from "../theme/funny-theme-toggle";
+import LanguageSwitcher from "../language-switcher";
 import { Button } from "../ui/button";
 import { config } from "@/data/config";
 
-interface HeaderProps {
-  loader?: boolean;
-}
+type SectionId =
+  | "hero"
+  | "about"
+  | "services"
+  | "process"
+  | "skills"
+  | "experience"
+  | "projects"
+  | "contact";
 
-const Header = ({ loader }: HeaderProps) => {
-  const [isActive, setIsActive] = useState<boolean>(false);
-  const isHome = usePathname() === "/";
+const NAV_ITEMS: {
+  key: "about" | "services" | "skills" | "experience" | "projects";
+  id: SectionId;
+}[] = [
+  { key: "about", id: "about" },
+  { key: "services", id: "services" },
+  { key: "skills", id: "skills" },
+  { key: "experience", id: "experience" },
+  { key: "projects", id: "projects" },
+];
+
+const Header = () => {
+  const t = useTranslations("nav");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [activeSection, setActiveSection] = useState<SectionId>("hero");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Scroll-spy using IntersectionObserver on home page sections
+  useEffect(() => {
+    if (!isHome) return;
+
+    const sectionIds: SectionId[] = [
+      "hero",
+      "about",
+      "services",
+      "process",
+      "skills",
+      "experience",
+      "projects",
+      "contact",
+    ];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id as SectionId);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: SectionId
+  ) => {
+    setMobileMenuOpen(false);
+    if (!isHome) return;
+
+    const target = document.getElementById(sectionId);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${sectionId}`);
+      setActiveSection(sectionId);
+    }
+  };
+
   return (
-    <motion.header
-      className={cn(
-        styles.header,
-        "transition-colors delay-100 duration-500 ease-in z-[1000]"
-      )}
-      style={{
-        background: isActive ? "hsl(var(--background) / .8)" : "transparent",
-        // backgroundImage:
-        //   "linear-gradient(0deg, rgba(0, 0, 0, 0), rgb(0, 0, 0))",
-      }}
-      initial={{
-        y: -80,
-      }}
-      animate={{
-        y: 0,
-      }}
-      transition={{
-        delay: loader ? 3.5 : 0, // 3.5 for loading, .5 can be added for delay
-        duration: 0.8,
-      }}
-    >
-      {/* <div
-        className="absolute inset-0 "
-        style={{
-          mask: "linear-gradient(rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 12.5%)",
-        }}
-      >
-      </div> */}
-      <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <Link href="/" className="flex items-center gap-3 group">
+    <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/85 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Brand Logo + Name */}
+        <Link
+          href="/"
+          onClick={() => setMobileMenuOpen(false)}
+          className="flex items-center gap-3 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+        >
           <div className="relative w-8 h-8 flex items-center justify-center">
             <Image
               src="/logo/monogram-light.png"
-              alt="Logo Albar Syahrurrachman"
+              alt={config.author}
               width={32}
               height={32}
               priority
@@ -61,7 +116,7 @@ const Header = ({ loader }: HeaderProps) => {
             />
             <Image
               src="/logo/monogram-dark.png"
-              alt="Logo Albar Syahrurrachman"
+              alt={config.author}
               width={32}
               height={32}
               priority
@@ -73,44 +128,125 @@ const Header = ({ loader }: HeaderProps) => {
           </span>
         </Link>
 
-        <FunnyThemeToggle className="w-6 h-6 mr-4 hidden md:flex" />
-        <Button
-          variant={"ghost"}
-          onClick={() => setIsActive(!isActive)}
-          aria-label={isActive ? "Close menu" : "Open menu"}
-          aria-expanded={isActive}
-          className={cn(
-            styles.el,
-            "m-0 p-0 h-6 bg-transparent flex items-center justify-center"
-          )}
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center gap-1"
         >
-          <div className="relative hidden md:flex items-center">
-            <motion.p
-              variants={opacity}
-              animate={!isActive ? "open" : "closed"}
+          {NAV_ITEMS.map((item) => {
+            const isActive = isHome && activeSection === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={`/#${item.id}`}
+                onClick={(e) => handleNavClick(e, item.id)}
+                className={cn(
+                  "px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  isActive
+                    ? "text-accent bg-accent/10"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                )}
+                aria-current={isActive ? "location" : undefined}
+              >
+                {t(item.key)}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Desktop Controls + Contact CTA */}
+        <div className="hidden md:flex items-center gap-2 shrink-0">
+          <LanguageSwitcher />
+          <FunnyThemeToggle />
+          <Link
+            href="/#contact"
+            onClick={(e) => handleNavClick(e, "contact")}
+          >
+            <Button
+              size="sm"
+              className={cn(
+                "ml-1 bg-primary text-primary-foreground hover:bg-primary/90",
+                isHome && activeSection === "contact" && "ring-2 ring-ring ring-offset-2 ring-offset-background"
+              )}
             >
-              Menu
-            </motion.p>
-            <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
-            </motion.p>
-          </div>
-          <div
-            className={`${styles.burger} ${isActive ? styles.burgerActive : ""
-              }`}
-          ></div>
-        </Button>
+              {t("contact")}
+            </Button>
+          </Link>
+        </div>
+
+        {/* Mobile Controls + Hamburger */}
+        <div className="flex md:hidden items-center gap-1.5">
+          <LanguageSwitcher />
+          <FunnyThemeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={mobileMenuOpen}
+            className="w-9 h-9"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
+          </Button>
+        </div>
       </div>
-      <motion.div
-        variants={background}
-        initial="initial"
-        animate={isActive ? "open" : "closed"}
-        className={styles.background}
-      ></motion.div>
-      <AnimatePresence mode="wait">
-        {isActive && <Nav setIsActive={setIsActive} />}
-      </AnimatePresence>
-    </motion.header>
+
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md">
+          <nav
+            aria-label="Mobile Navigation"
+            className="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1"
+          >
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                "px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                isHome && activeSection === "hero"
+                  ? "text-accent bg-accent/10"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+              )}
+            >
+              {t("home")}
+            </Link>
+            {NAV_ITEMS.map((item) => {
+              const isActive = isHome && activeSection === item.id;
+              return (
+                <Link
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={cn(
+                    "px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                    isActive
+                      ? "text-accent bg-accent/10"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                  )}
+                >
+                  {t(item.key)}
+                </Link>
+              );
+            })}
+            <div className="pt-2 mt-1 border-t border-border">
+              <Link
+                href="/#contact"
+                onClick={(e) => handleNavClick(e, "contact")}
+                className="block"
+              >
+                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                  {t("contact")}
+                </Button>
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 };
 

@@ -1,12 +1,14 @@
 import { motion } from "motion/react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import styles from "./style.module.scss";
 import { blur, translate } from "../../anim";
-import { Link as LinkType } from "@/types";
+import type { NavLinkItem } from "@/components/header/config";
 import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
+import LanguageSwitcher from "@/components/language-switcher";
 
 interface SelectedLink {
   isActive: boolean;
@@ -14,7 +16,7 @@ interface SelectedLink {
 }
 
 interface BodyProps {
-  links: LinkType[];
+  links: NavLinkItem[];
   selectedLink: SelectedLink;
   setSelectedLink: (selectedLink: SelectedLink) => void;
   setIsActive: (isActive: boolean) => void;
@@ -27,7 +29,9 @@ export default function Body({
   setIsActive,
 }: BodyProps) {
   const params = useParams();
+  const t = useTranslations("nav");
   const [currentHref, setCurrentHref] = useState("/");
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const { pathname, hash } = window.location;
@@ -35,7 +39,7 @@ export default function Body({
   }, [params]);
 
   const getChars = (word: string) => {
-    let chars: React.JSX.Element[] = [];
+    const chars: React.JSX.Element[] = [];
     word.split("").forEach((char, i) => {
       chars.push(
         <motion.span
@@ -56,9 +60,13 @@ export default function Body({
 
   return (
     <div className={cn(styles.body, "flex flex-col items-end md:flex-row")}>
-      <FunnyThemeToggle className="w-6 h-6 mr-6 flex md:hidden" />
+      <div className="flex md:hidden items-center gap-3 mr-6 mb-4">
+        <LanguageSwitcher />
+        <FunnyThemeToggle className="w-8 h-8" />
+      </div>
       {links.map((link, index) => {
-        const { title, href, target } = link;
+        const { key, href, target } = link;
+        const label = t(key);
 
         return (
           <Link
@@ -82,7 +90,7 @@ export default function Body({
                   : "closed"
               }
             >
-              {getChars(title)}
+              {getChars(label)}
             </motion.p>
           </Link>
         );

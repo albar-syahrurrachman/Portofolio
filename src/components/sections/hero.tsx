@@ -1,116 +1,173 @@
-import { cn } from "@/lib/utils";
-import Link from "next/link";
-import Image from "next/image";
+"use client";
+
 import React from "react";
-import { Button } from "../ui/button";
-import { Mail, ArrowDown } from "lucide-react";
-import { usePreloader } from "../preloader";
-import { BlurIn } from "../reveal-animations";
-import ScrollDownIcon from "../scroll-down-icon";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { useLocale, useTranslations } from "next-intl";
+import { Download, Mail, MessageSquare } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
+import { Button } from "../ui/button";
 import { config } from "@/data/config";
 import SectionWrapper from "../ui/section-wrapper";
+import { cn } from "@/lib/utils";
 
 const HeroSection = () => {
-  const { isLoading } = usePreloader();
+  const t = useTranslations("hero");
+  const locale = useLocale();
+  // TODO: Tambahkan file public/cv/cv-id.pdf dan public/cv/cv-en.pdf
+  const cvHref = `/cv/cv-${locale}.pdf`;
+
+  const hasGithub = Boolean(config.social.github?.trim());
+  const hasLinkedin = Boolean(config.social.linkedin?.trim());
+  const hasEmail = Boolean(config.email?.trim());
 
   return (
-    <SectionWrapper id="hero" className={cn("relative w-full min-h-[90vh] md:min-h-screen flex items-center")}>
-      <div className="w-full max-w-5xl mx-auto px-6 py-24 md:py-32">
-        {!isLoading && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-8 flex flex-col items-start justify-center">
-              <BlurIn delay={0.2}>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/60 backdrop-blur-sm text-xs font-mono text-muted-foreground mb-6">
-                  <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                  Tersedia untuk Peluang & Kolaborasi
-                </div>
-              </BlurIn>
-
-              <BlurIn delay={0.4}>
-                <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-foreground mb-4">
-                  {config.author}
-                </h1>
-              </BlurIn>
-
-              <BlurIn delay={0.6}>
-                <p className="text-xl sm:text-2xl font-medium text-accent mb-4 font-mono">
-                  Full-Stack & Mobile Developer
-                </p>
-              </BlurIn>
-
-              <BlurIn delay={0.8}>
-                <p className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">
-                  Full-Stack & Mobile Developer yang merancang dan membangun sistem perangkat lunak end-to-end — menghubungkan backend yang tangguh dengan aplikasi mobile yang responsif untuk menyelesaikan masalah operasional nyata.
-                </p>
-              </BlurIn>
-
-              <BlurIn delay={1.0}>
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link href="#contact">
-                    <Button size="lg" className="flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
-                      <Mail className="w-4 h-4" />
-                      Hubungi Saya
-                    </Button>
-                  </Link>
-
-                  <Link href="#projects">
-                    <Button variant="outline" size="lg" className="flex items-center gap-2 border-border hover:border-accent">
-                      <ArrowDown className="w-4 h-4" />
-                      Lihat Proyek
-                    </Button>
-                  </Link>
-
-                  <div className="flex items-center gap-2 ml-2">
-                    {config.social.github && (
-                      <Link href={config.social.github} target="_blank" aria-label="GitHub">
-                        <Button variant="ghost" size="icon">
-                          <SiGithub className="w-5 h-5 text-foreground" />
-                        </Button>
-                      </Link>
-                    )}
-                    {config.social.linkedin && (
-                      <Link href={config.social.linkedin} target="_blank" aria-label="LinkedIn">
-                        <Button variant="ghost" size="icon">
-                          <SiLinkedin className="w-5 h-5 text-foreground" />
-                        </Button>
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </BlurIn>
+    <SectionWrapper
+      id="hero"
+      className={cn("relative w-full min-h-[85vh] flex items-center")}
+    >
+      <div className="w-full max-w-5xl mx-auto px-6 py-20 md:py-28">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center"
+        >
+          <div className="md:col-span-8 flex flex-col items-start justify-center">
+            {/* Status Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card text-xs font-medium text-muted-foreground mb-6">
+              <span
+                className="w-2 h-2 rounded-full bg-emerald-500 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{t("availability")}</span>
             </div>
 
-            <div className="md:col-span-4 hidden md:flex items-center justify-center">
-              <BlurIn delay={0.8}>
-                <div className="relative p-6 rounded-2xl border border-border bg-card/40 backdrop-blur-sm flex items-center justify-center shadow-sm">
-                  {/* Logo tema terang */}
-                  <Image
-                    src="/logo/logo-full-light.png"
-                    alt="Logo Albar Syahrurrachman"
-                    width={280}
-                    height={180}
-                    className="dark:hidden object-contain"
-                    priority
-                  />
-                  {/* Logo tema gelap */}
-                  <Image
-                    src="/logo/logo-full-dark.png"
-                    alt="Logo Albar Syahrurrachman"
-                    width={280}
-                    height={180}
-                    className="hidden dark:block object-contain"
-                    priority
-                  />
-                </div>
-              </BlurIn>
+            <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground mb-3">
+              {config.author}
+            </h1>
+
+            <p className="text-lg sm:text-xl font-medium text-accent mb-4 font-mono">
+              {t("role")}
+            </p>
+
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">
+              {t("valueProposition")}
+            </p>
+
+            {/* Dua tombol dengan bobot visual setara */}
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <Link href="#contact">
+                <Button
+                  size="lg"
+                  className="min-w-[168px] flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  {t("ctaDiscuss")}
+                </Button>
+              </Link>
+
+              <a
+                href={cvHref}
+                download={`CV-Albar-Syahrurrachman-${locale.toUpperCase()}.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t("cvTodo")}
+              >
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="min-w-[168px] flex items-center justify-center gap-2 border-border hover:border-accent"
+                >
+                  <Download className="w-4 h-4" />
+                  {t("ctaCv")}
+                </Button>
+              </a>
+            </div>
+
+            {/* Baris link ikon: GitHub, LinkedIn, Email */}
+            <div className="flex items-center gap-2">
+              {hasGithub ? (
+                <Link
+                  href={config.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("githubLabel")}
+                >
+                  <Button variant="ghost" size="icon">
+                    <SiGithub className="w-5 h-5 text-foreground" />
+                  </Button>
+                </Link>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  disabled
+                  aria-label={`${t("githubLabel")} (TODO)`}
+                  title="TODO: Isi URL GitHub di src/data/config.ts"
+                >
+                  <SiGithub className="w-5 h-5 text-muted-foreground" />
+                </Button>
+              )}
+
+              {hasLinkedin ? (
+                <Link
+                  href={config.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("linkedinLabel")}
+                >
+                  <Button variant="ghost" size="icon">
+                    <SiLinkedin className="w-5 h-5 text-foreground" />
+                  </Button>
+                </Link>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  disabled
+                  aria-label={`${t("linkedinLabel")} (TODO)`}
+                  title="TODO: Isi URL LinkedIn di src/data/config.ts"
+                >
+                  <SiLinkedin className="w-5 h-5 text-muted-foreground" />
+                </Button>
+              )}
+
+              {hasEmail && (
+                <a
+                  href={`mailto:${config.email}`}
+                  aria-label={t("emailLabel")}
+                >
+                  <Button variant="ghost" size="icon">
+                    <Mail className="w-5 h-5 text-foreground" />
+                  </Button>
+                </a>
+              )}
             </div>
           </div>
-        )}
-      </div>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:block">
-        <ScrollDownIcon />
+          <div className="md:col-span-4 hidden md:flex items-center justify-center">
+            <div className="relative p-6 rounded-2xl border border-border bg-card flex items-center justify-center shadow-sm">
+              <Image
+                src="/logo/logo-full-light.png"
+                alt={t("logoAlt")}
+                width={260}
+                height={170}
+                className="dark:hidden object-contain"
+                priority
+              />
+              <Image
+                src="/logo/logo-full-dark.png"
+                alt={t("logoAlt")}
+                width={260}
+                height={170}
+                className="hidden dark:block object-contain"
+                priority
+              />
+            </div>
+          </div>
+        </motion.div>
       </div>
     </SectionWrapper>
   );

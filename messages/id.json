@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "title": "Albar Syahrurrachman | Full-Stack & Mobile Developer",
+    "descriptionLong": "Full-Stack & Mobile Developer yang merancang dan membangun sistem perangkat lunak end-to-end — menghubungkan backend yang tangguh dengan aplikasi mobile yang responsif untuk menyelesaikan masalah operasional nyata.",
+    "descriptionShort": "Portofolio profesional Albar Syahrurrachman, Full-Stack & Mobile Developer.",
+    "ogAlt": "Logo Albar Syahrurrachman"
+  },
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "skills": "Keahlian",
+    "experience": "Pengalaman",
+    "projects": "Proyek",
+    "contact": "Kontak",
+    "menu": "Menu",
+    "close": "Tutup",
+    "openMenu": "Buka menu navigasi",
+    "closeMenu": "Tutup menu navigasi",
+    "languageLabel": "Pilih bahasa",
+    "toggleTheme": "Ubah tema tampilan",
+    "previewAlt": "Pratinjau navigasi"
+  },
+  "hero": {
+    "availability": "Terbuka untuk proyek freelance dan posisi full-time",
+    "role": "Full-Stack & Mobile Developer",
+    "valueProposition": "Membangun sistem end-to-end, dari API backend hingga aplikasi mobile, untuk kebutuhan bisnis nyata.",
+    "ctaDiscuss": "Diskusi Proyek",
+    "ctaCv": "Unduh CV",
+    "cvTodo": "TODO: File CV belum tersedia",
+    "logoAlt": "Logo Albar Syahrurrachman",
+    "githubLabel": "Profil GitHub",
+    "linkedinLabel": "Profil LinkedIn",
+    "emailLabel": "Kirim Email"
+  },
+  "about": {
+    "title": "Tentang Saya",
+    "desc": "Latar belakang akademis dan fokus rekayasa perangkat lunak.",
+    "cards": {
+      "coreStack": {
+        "title": "Stack Utama",
+        "description": "Fokus pada pengembangan aplikasi dengan ekosistem Laravel, Flutter, Kotlin, PHP, dan basis data MySQL."
+      },
+      "education": {
+        "title": "Pendidikan Formal",
+        "description": "Sistem Informasi, UPBJJ-UT Bandung. Memperdalam pemahaman arsitektur sistem informasi dan rekayasa perangkat lunak."
+      },
+      "projectsFocus": {
+        "title": "Pengembangan Proyek",
+        "description": "Pengembangan proyek aplikasi mandiri yang berorientasi pada penyelesaian kebutuhan operasional nyata."
+      }
+    },
+    "bio1Prefix": "Nama saya",
+    "bio1Suffix": "Saya adalah pengembang perangkat lunak yang berfokus pada pengembangan sistem full-stack dan aplikasi mobile.",
+    "bio2": "Melalui kombinasi pengembangan backend terstruktur (Laravel, PHP) dan antarmuka aplikasi mobile (Flutter, Kotlin Jetpack Compose), saya merancang dan membangun sistem perangkat lunak end-to-end yang andal, efisien, dan berpusat pada kebutuhan fungsional pengguna.",
+    "photoAlt": "Foto profesional Albar Syahrurrachman",
+    "photoTodo": "TODO: Tambahkan foto profesional di public/images/profile.jpg"
+  },
+  "services": {
+    "title": "Layanan",
+    "desc": "Solusi pengembangan perangkat lunak yang dirancang untuk mendukung efisiensi dan pertumbuhan bisnis Anda.",
+    "items": {
+      "web": {
+        "title": "Pengembangan Aplikasi Web",
+        "description": "Membangun aplikasi web yang cepat, aman, dan mudah dikelola untuk menyederhanakan alur kerja bisnis serta meningkatkan kredibilitas layanan Anda."
+      },
+      "mobile": {
+        "title": "Pengembangan Aplikasi Mobile",
+        "description": "Mengembangkan aplikasi Android dan lintas platform dengan Flutter serta Kotlin/Jetpack Compose agar pelanggan Anda mendapatkan pengalaman yang responsif dan mulus."
+      },
+      "backend": {
+        "title": "Perancangan REST API & Backend",
+        "description": "Merancang arsitektur server dan API yang terstruktur menggunakan Laravel dan Node.js untuk menjaga keandalan data serta kesiapan sistem saat skala bisnis meningkat."
+      },
+      "integration": {
+        "title": "Integrasi Sistem & Pembayaran",
+        "description": "Menghubungkan aplikasi Anda dengan layanan pihak ketiga maupun payment gateway agar proses transaksi dan sinkronisasi data berjalan otomatis tanpa hambatan."
+      }
+    }
+  },
+  "process": {
+    "title": "Cara Kerja",
+    "desc": "Alur kolaborasi yang terstruktur dan transparan dari tahap perencanaan hingga peluncuran.",
+    "ctaDiscuss": "Diskusi Proyek",
+    "steps": {
+      "discussion": {
+        "step": "01",
+        "title": "Diskusi",
+        "description": "Memahami kebutuhan bisnis, target pengguna, serta menentukan ruang lingkup dan estimasi pengerjaan yang jelas."
+      },
+      "development": {
+        "step": "02",
+        "title": "Pengembangan",
+        "description": "Pembangunan sistem secara bertahap dengan pembaruan progres berkala agar arah produk tetap sesuai harapan."
+      },
+      "delivery": {
+        "step": "03",
+        "title": "Penyerahan",
+        "description": "Pengujian menyeluruh, proses deployment ke server produksi, serta penyerahan dokumentasi teknis yang rapi."
+      }
+    }
+  },
+  "skills": {
+    "title": "Keahlian & Tech Stack",
+    "desc": "Teknologi dan perangkat yang saya gunakan dalam pengembangan perangkat lunak.",
+    "categories": {
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "frontend": "Frontend",
+      "infrastructure": "Infrastruktur & Tools"
+    }
+  },
+  "experience": {
+    "title": "Pengalaman & Proyek Mandiri",
+    "desc": "Riwayat rekayasa perangkat lunak dan aplikasi mandiri.",
+    "items": {
+      "independent": {
+        "title": "Pengembang Perangkat Lunak",
+        "company": "Proyek Mandiri & Pengembangan Aplikasi",
+        "location": "Indonesia",
+        "points": [
+          "Mengembangkan Trolia — marketplace dan sistem pengantaran gas serta air minum (Laravel + Flutter).",
+          "Membangun Koperasi GAS — aplikasi simpan pinjam digital untuk manajemen transaksi anggota (PHP native + Flutter).",
+          "Mengembangkan Woosh — aplikasi mobile reservasi tiket kereta (Kotlin/Jetpack Compose + backend PHP)."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "title": "Proyek Pilihan",
+    "desc": "Aplikasi yang telah saya rancang dan kembangkan secara end-to-end.",
+    "openCaseStudy": "Lihat Studi Kasus",
+    "mockupTodo": "TODO: Tambah mockup di public/projects/{slug}/",
+    "links": {
+      "demo": "Demo",
+      "apk": "Unduh APK",
+      "repo": "Repositori"
+    },
+    "detail": {
+      "backToProjects": "Kembali ke Proyek",
+      "businessGroupTitle": "Ringkasan Bisnis",
+      "businessGroupDesc": "Konteks masalah, solusi yang dibangun, serta hasil yang dicapai.",
+      "technicalGroupTitle": "Detail Teknis",
+      "technicalGroupDesc": "Arsitektur sistem, teknologi yang digunakan, tantangan teknis, dan peran pengembangan.",
+      "overview": "Ringkasan",
+      "problem": "Masalah",
+      "solution": "Solusi",
+      "role": "Peran Saya",
+      "architecture": "Arsitektur",
+      "architectureDiagram": "Diagram Arsitektur",
+      "architectureDiagramAlt": "{title} — Diagram Arsitektur",
+      "techStack": "Teknologi",
+      "features": "Fitur Utama",
+      "challenges": "Tantangan Teknis & Cara Mengatasinya",
+      "impact": "Hasil & Dampak",
+      "gallery": "Galeri Screenshot",
+      "galleryTodo": "TODO: Tambahkan screenshot aplikasi di public/projects/{slug}/",
+      "prevProject": "Proyek Sebelumnya",
+      "nextProject": "Proyek Berikutnya"
+    }
+  },
+  "contact": {
+    "title": "Hubungi Saya",
+    "desc": "Mari berdiskusi mengenai peluang kerja, proyek, atau sekadar bertukar ide.",
+    "infoTitle": "Informasi Kontak Langsung",
+    "infoDesc": "Anda dapat menghubungi saya langsung melalui saluran berikut atau mengisi formulir di samping.",
+    "emailLabelDirect": "Email",
+    "whatsappLabel": "WhatsApp",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "todoContact": "TODO: Belum diisi",
+    "formTitle": "Kirim Pesan",
+    "directEmailPrefix": "Anda juga dapat menghubungi saya langsung melalui email di",
+    "fullNameLabel": "Nama Lengkap",
+    "fullNamePlaceholder": "Nama lengkap Anda",
+    "emailLabel": "Alamat Email",
+    "emailPlaceholder": "nama@contoh.com",
+    "purposeLabel": "Keperluan (Opsional)",
+    "purposePlaceholder": "Pilih keperluan...",
+    "purposeOptions": {
+      "freelance": "Proyek Freelance",
+      "job": "Peluang Kerja",
+      "other": "Lainnya"
+    },
+    "messageLabel": "Pesan",
+    "messagePlaceholder": "Tuliskan pesan atau detail kebutuhan Anda...",
+    "privacyNotice": "Informasi Anda hanya digunakan untuk menanggapi pesan ini dan tidak akan dibagikan kepada pihak lain.",
+    "submitButton": "Kirim Pesan",
+    "submittingButton": "Mengirim...",
+    "toastSuccessTitle": "Pesan Terkirim",
+    "toastSuccessDesc": "Terima kasih, pesan Anda telah diterima dan akan segera saya balas.",
+    "toastErrorTitle": "Gagal Mengirim Pesan",
+    "toastErrorDesc": "Terjadi kendala saat mengirim pesan. Silakan coba lagi atau hubungi melalui email langsung."
+  },
+  "footer": {
+    "rightsReserved": "Hak cipta dilindungi.",
+    "logoAlt": "Logo Albar Syahrurrachman"
+  },
+  "notFound": {
+    "code": "Kesalahan 404",
+    "title": "Halaman Tidak Ditemukan",
+    "description": "Tautan yang Anda tuju mungkin sudah dipindahkan atau URL yang dimasukkan salah.",
+    "backHome": "Kembali ke Beranda"
+  },
+  "common": {
+    "loading": "Memuat...",
+    "scrollDown": "Gulir ke bawah",
+    "skipToContent": "Lewati ke konten utama"
+  },
+  "errors": {
+    "nameMin": "Nama lengkap minimal 2 karakter",
+    "emailInvalid": "Masukkan alamat email yang valid",
+    "purposeInvalid": "Pilihan keperluan tidak valid",
+    "messageMin": "Pesan minimal 10 karakter",
+    "rateLimited": "Terlalu banyak percobaan pengiriman. Silakan tunggu 1 menit lalu coba lagi.",
+    "serviceUnavailable": "Layanan pengiriman pesan sedang belum dikonfigurasi. Silakan hubungi melalui email langsung.",
+    "sendFailed": "Gagal mengirim pesan. Silakan coba lagi beberapa saat."
+  }
+}

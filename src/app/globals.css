@@ -2,56 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 @layer base {
   :root {
-    /* Mode Terang: Latar #FAFAFA, Card #F4F4F5, Utama Navy #0B1F3A, Aksen Emas #B89B5E */
-    --background: 0 0% 98%;
-    --foreground: 214 68% 13.5%;
-    --card: 240 5% 96%;
-    --card-foreground: 214 68% 13.5%;
+    /* Mode Terang: bg #FFFFFF, surface #F8FAFC, card #FFFFFF, border #E2E8F0, teks #0F172A / #475569, aksen #1D4ED8 */
+    --background: 0 0% 100%;
+    --surface: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 214 68% 13.5%;
-    --primary: 214 68% 13.5%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 5% 92%;
-    --secondary-foreground: 214 68% 13.5%;
-    --muted: 240 5% 92%;
-    --muted-foreground: 215 25% 42%;
-    --accent: 41 38% 54.5%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 19% 35%;
+    --accent: 224 76% 48%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 20% 88%;
-    --input: 214 20% 88%;
-    --ring: 41 38% 54.5%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 224 76% 48%;
     --radius: 0.5rem;
   }
 
   .dark {
-    /* Mode Gelap: Latar #0A0A0B, Card Navy #0B1F3A, Utama Emas #B89B5E, Teks #FAFAFA */
-    --background: 240 5% 4.1%;
-    --foreground: 0 0% 98%;
-    --card: 214 68% 12%;
-    --card-foreground: 0 0% 98%;
-    --popover: 214 68% 10%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 41 38% 54.5%;
-    --primary-foreground: 214 68% 13.5%;
-    --secondary: 214 45% 18%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 214 30% 16%;
-    --muted-foreground: 214 15% 65%;
-    --accent: 41 38% 54.5%;
-    --accent-foreground: 214 68% 13.5%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 30% 18%;
-    --input: 214 30% 18%;
-    --ring: 41 38% 54.5%;
+    /* Mode Gelap: bg #0B1220, surface #0F172A, card #111A2E, border #1E293B, teks #E2E8F0 / #94A3B8, aksen #60A5FA */
+    --background: 220 49% 8.4%;
+    --surface: 222 47% 11%;
+    --foreground: 214 32% 91%;
+    --card: 221 46% 12.4%;
+    --card-foreground: 214 32% 91%;
+    --popover: 221 46% 12.4%;
+    --popover-foreground: 214 32% 91%;
+    --primary: 213 94% 68%;
+    --primary-foreground: 220 49% 8.4%;
+    --secondary: 217 33% 17.5%;
+    --secondary-foreground: 214 32% 91%;
+    --muted: 217 33% 17.5%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 213 94% 68%;
+    --accent-foreground: 220 49% 8.4%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 214 32% 91%;
+    --border: 217 33% 17.5%;
+    --input: 217 33% 17.5%;
+    --ring: 213 94% 68%;
   }
 }
 
@@ -61,6 +64,31 @@ body {
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-accent/30 selection:text-foreground;
+    @apply bg-background text-foreground antialiased selection:bg-accent/20 selection:text-foreground;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  body,
+  section,
+  header,
+  footer {
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

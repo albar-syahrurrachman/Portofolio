@@ -1,3 +1,6 @@
+"use client";
+
+import { MotionConfig } from "motion/react";
 import Preloader from "./preloader";
 import { ThemeProvider } from "./theme-provider";
 import { Toaster } from "./ui/toaster";
@@ -7,15 +10,17 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
-      disableTransitionOnChange
+      defaultTheme="system"
+      enableSystem
     >
-      <Preloader>
-        <TooltipProvider>
-          {children}
-        </TooltipProvider>
-        <Toaster />
-      </Preloader>
+      <MotionConfig reducedMotion="user">
+        <Preloader>
+          <TooltipProvider>
+            {children}
+          </TooltipProvider>
+          <Toaster />
+        </Preloader>
+      </MotionConfig>
     </ThemeProvider>
   );
 };

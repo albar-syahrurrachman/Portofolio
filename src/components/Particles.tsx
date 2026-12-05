@@ -236,10 +236,7 @@ export default function Particles({
 
   return (
     <div
-      className={cn(
-        className,
-        "dark:bg-gradient-to-tl from-black via-zinc-600/20 to-black"
-      )}
+      className={cn(className, "bg-transparent")}
       ref={canvasContainerRef}
       aria-hidden="true"
     >

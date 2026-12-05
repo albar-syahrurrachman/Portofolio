@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "title": "Albar Syahrurrachman | Full-Stack & Mobile Developer",
+    "descriptionLong": "Full-Stack & Mobile Developer focused on designing and building end-to-end software systems — bridging resilient backends with responsive mobile applications to solve real-world operational problems.",
+    "descriptionShort": "Professional portfolio of Albar Syahrurrachman, Full-Stack & Mobile Developer.",
+    "ogAlt": "Albar Syahrurrachman Logo"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "languageLabel": "Select language",
+    "toggleTheme": "Toggle color theme",
+    "previewAlt": "Navigation preview"
+  },
+  "hero": {
+    "availability": "Open to freelance projects and full-time roles",
+    "role": "Full-Stack & Mobile Developer",
+    "valueProposition": "Building end-to-end systems, from backend APIs to mobile apps, for real business needs.",
+    "ctaDiscuss": "Discuss a Project",
+    "ctaCv": "Download CV",
+    "cvTodo": "TODO: CV file not uploaded yet",
+    "logoAlt": "Albar Syahrurrachman Logo",
+    "githubLabel": "GitHub Profile",
+    "linkedinLabel": "LinkedIn Profile",
+    "emailLabel": "Send Email"
+  },
+  "about": {
+    "title": "About Me",
+    "desc": "Academic background and software engineering focus.",
+    "cards": {
+      "coreStack": {
+        "title": "Core Stack",
+        "description": "Focused on building applications with the Laravel, Flutter, Kotlin, PHP, and MySQL ecosystem."
+      },
+      "education": {
+        "title": "Formal Education",
+        "description": "Information Systems, UPBJJ-UT Bandung. Strengthening fundamentals in systems architecture and software engineering."
+      },
+      "projectsFocus": {
+        "title": "Project Delivery",
+        "description": "Developing independent software projects tailored to practical operational needs."
+      }
+    },
+    "bio1Prefix": "My name is",
+    "bio1Suffix": "I am a software developer focused on building full-stack systems and mobile applications.",
+    "bio2": "By combining structured backend engineering (Laravel, PHP) with modern mobile interfaces (Flutter, Kotlin Jetpack Compose), I design and deliver end-to-end software that is reliable, efficient, and centered on practical user workflows.",
+    "photoAlt": "Professional portrait of Albar Syahrurrachman",
+    "photoTodo": "TODO: Add professional photo at public/images/profile.jpg"
+  },
+  "services": {
+    "title": "Services",
+    "desc": "Software engineering services tailored to improve operational efficiency and support your business goals.",
+    "items": {
+      "web": {
+        "title": "Web Application Development",
+        "description": "Building fast, secure, and maintainable web applications that streamline internal workflows and strengthen your digital presence."
+      },
+      "mobile": {
+        "title": "Mobile Application Development",
+        "description": "Crafting native Android and cross-platform mobile apps with Flutter and Kotlin/Jetpack Compose to deliver smooth, responsive user experiences."
+      },
+      "backend": {
+        "title": "REST API & Backend Architecture",
+        "description": "Designing structured server architectures and APIs with Laravel and Node.js to ensure data reliability and readiness for future growth."
+      },
+      "integration": {
+        "title": "System & Payment Integration",
+        "description": "Connecting your applications with third-party services and payment gateways so transactions and data synchronization run automatically."
+      }
+    }
+  },
+  "process": {
+    "title": "How I Work",
+    "desc": "A structured and transparent collaboration workflow from initial planning to production launch.",
+    "ctaDiscuss": "Discuss a Project",
+    "steps": {
+      "discussion": {
+        "step": "01",
+        "title": "Discussion",
+        "description": "Understanding your business needs, target users, and defining a clear project scope and timeline."
+      },
+      "development": {
+        "step": "02",
+        "title": "Development",
+        "description": "Building the system iteratively with regular progress updates so every milestone stays aligned."
+      },
+      "delivery": {
+        "step": "03",
+        "title": "Delivery",
+        "description": "Thorough testing, production deployment, and handing over clean technical documentation."
+      }
+    }
+  },
+  "skills": {
+    "title": "Skills & Tech Stack",
+    "desc": "Technologies and tools I use to engineer software systems.",
+    "categories": {
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "frontend": "Frontend",
+      "infrastructure": "Infrastructure & Tools"
+    }
+  },
+  "experience": {
+    "title": "Experience & Independent Projects",
+    "desc": "Software engineering history and independent applications.",
+    "items": {
+      "independent": {
+        "title": "Software Developer",
+        "company": "Independent Projects & Application Engineering",
+        "location": "Indonesia",
+        "points": [
+          "Built Trolia — an on-demand gas and water delivery marketplace (Laravel + Flutter).",
+          "Engineered Koperasi GAS — a digital savings and loan application for cooperative member transactions (native PHP + Flutter).",
+          "Developed Woosh — a native Android train ticketing app (Kotlin/Jetpack Compose + PHP backend)."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "desc": "Applications I have architected and built end-to-end.",
+    "openCaseStudy": "View Case Study",
+    "mockupTodo": "TODO: Add mockup in public/projects/{slug}/",
+    "links": {
+      "demo": "Live Demo",
+      "apk": "Download APK",
+      "repo": "Repository"
+    },
+    "detail": {
+      "backToProjects": "Back to Projects",
+      "businessGroupTitle": "Business Overview",
+      "businessGroupDesc": "Problem context, implemented solution, and delivered outcomes.",
+      "technicalGroupTitle": "Technical Details",
+      "technicalGroupDesc": "System architecture, technology stack, engineering challenges, and development role.",
+      "overview": "Overview",
+      "problem": "Problem",
+      "solution": "Solution",
+      "role": "My Role",
+      "architecture": "Architecture",
+      "architectureDiagram": "Architecture Diagram",
+      "architectureDiagramAlt": "{title} — Architecture Diagram",
+      "techStack": "Technology Stack",
+      "features": "Key Features",
+      "challenges": "Technical Challenges & Solutions",
+      "impact": "Results & Impact",
+      "gallery": "Screenshot Gallery",
+      "galleryTodo": "TODO: Add application screenshots in public/projects/{slug}/",
+      "prevProject": "Previous Project",
+      "nextProject": "Next Project"
+    }
+  },
+  "contact": {
+    "title": "Contact Me",
+    "desc": "Let's discuss job opportunities, project collaborations, or technical ideas.",
+    "infoTitle": "Direct Contact Information",
+    "infoDesc": "Reach out directly through any of the channels below or send a message using the form.",
+    "emailLabelDirect": "Email",
+    "whatsappLabel": "WhatsApp",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "todoContact": "TODO: Not configured yet",
+    "formTitle": "Send a Message",
+    "directEmailPrefix": "You can also reach me directly by email at",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Your full name",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "name@example.com",
+    "purposeLabel": "Purpose (Optional)",
+    "purposePlaceholder": "Select a purpose...",
+    "purposeOptions": {
+      "freelance": "Freelance Project",
+      "job": "Job Opportunity",
+      "other": "Other"
+    },
+    "messageLabel": "Message",
+    "messagePlaceholder": "Write your message or project details...",
+    "privacyNotice": "Your information is used solely to respond to this message and will not be shared with third parties.",
+    "submitButton": "Send Message",
+    "submittingButton": "Sending...",
+    "toastSuccessTitle": "Message Sent",
+    "toastSuccessDesc": "Thank you! Your message has been received and I will reply shortly.",
+    "toastErrorTitle": "Failed to Send",
+    "toastErrorDesc": "An error occurred while sending your message. Please try again or email me directly."
+  },
+  "footer": {
+    "rightsReserved": "All rights reserved.",
+    "logoAlt": "Albar Syahrurrachman Logo"
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Page Not Found",
+    "description": "The page you are looking for may have been moved or the URL is incorrect.",
+    "backHome": "Back to Home"
+  },
+  "common": {
+    "loading": "Loading...",
+    "scrollDown": "Scroll down",
+    "skipToContent": "Skip to main content"
+  },
+  "errors": {
+    "nameMin": "Full name must be at least 2 characters",
+    "emailInvalid": "Please enter a valid email address",
+    "purposeInvalid": "Invalid purpose selection",
+    "messageMin": "Message must be at least 10 characters",
+    "rateLimited": "Too many submission attempts. Please wait a minute and try again.",
+    "serviceUnavailable": "The email delivery service is not configured yet. Please reach out via direct email.",
+    "sendFailed": "Failed to send message. Please try again in a moment."
+  }
+}

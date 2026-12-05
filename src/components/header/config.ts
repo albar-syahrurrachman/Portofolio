@@ -1,36 +1,43 @@
-import { Link } from "@/types";
+export type NavKey = "home" | "about" | "skills" | "experience" | "projects" | "contact";
 
-const links: Link[] = [
+export interface NavLinkItem {
+  key: NavKey;
+  href: string;
+  thumbnail: string;
+  target?: string;
+}
+
+const links: NavLinkItem[] = [
   {
-    title: 'Beranda',
-    href: '/',
-    thumbnail: '/assets/nav-link-previews/landing.png'
+    key: "home",
+    href: "/",
+    thumbnail: "/assets/nav-link-previews/landing.png",
   },
   {
-    title: 'Tentang',
-    href: '/#about',
-    thumbnail: '/assets/nav-link-previews/about.png'
+    key: "about",
+    href: "/#about",
+    thumbnail: "/assets/nav-link-previews/landing.png",
   },
   {
-    title: 'Keahlian',
-    href: '/#skills',
-    thumbnail: '/assets/nav-link-previews/skills.png'
+    key: "skills",
+    href: "/#skills",
+    thumbnail: "/assets/nav-link-previews/skills.png",
   },
   {
-    title: 'Pengalaman',
-    href: '/#experience',
-    thumbnail: '/assets/nav-link-previews/landing.png'
+    key: "experience",
+    href: "/#experience",
+    thumbnail: "/assets/nav-link-previews/landing.png",
   },
   {
-    title: 'Proyek',
-    href: '/#projects',
-    thumbnail: '/assets/nav-link-previews/projects.png'
+    key: "projects",
+    href: "/#projects",
+    thumbnail: "/assets/nav-link-previews/projects.png",
   },
   {
-    title: 'Kontak',
-    href: '/#contact',
-    thumbnail: '/assets/nav-link-previews/contact.png'
-  }
+    key: "contact",
+    href: "/#contact",
+    thumbnail: "/assets/nav-link-previews/contact.png",
+  },
 ];
 
 export { links };

@@ -1,4 +1,7 @@
-import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { EXPERIENCE, SkillNames, SKILLS, type Experience } from "@/data/constants";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
@@ -8,6 +11,8 @@ import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const ExperienceSection = () => {
+  const t = useTranslations("experience");
+
   return (
     <SectionWrapper
       id="experience"
@@ -16,8 +21,8 @@ const ExperienceSection = () => {
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
-          title="Pengalaman & Proyek Mandiri"
-          desc="Riwayat rekayasa perangkat lunak dan aplikasi mandiri."
+          title={t("title")}
+          desc={t("desc")}
           className="mb-12 mt-0"
         />
 
@@ -37,10 +42,12 @@ const ExperienceCard = ({
   experience,
   index,
 }: {
-  experience: (typeof EXPERIENCE)[0];
+  experience: Experience;
   index: number;
 }) => {
+  const t = useTranslations("experience");
   const hasDates = experience.startDate || experience.endDate;
+  const points = t.raw(`items.${experience.id}.points`) as string[];
 
   return (
     <motion.div
@@ -64,23 +71,24 @@ const ExperienceCard = ({
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1">
               <CardTitle className="text-xl font-bold tracking-tight">
-                {experience.title}
+                {t(`items.${experience.id}.title`)}
               </CardTitle>
               <div className="text-sm font-medium text-muted-foreground">
-                {experience.company}
-                {experience.location && ` • ${experience.location}`}
+                {t(`items.${experience.id}.company`)}
+                {` • ${t(`items.${experience.id}.location`)}`}
               </div>
             </div>
             {hasDates && (
               <div className="text-xs font-mono text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-md w-fit">
-                {experience.startDate} {experience.endDate && `— ${experience.endDate}`}
+                {experience.startDate}{" "}
+                {experience.endDate && `— ${experience.endDate}`}
               </div>
             )}
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground leading-relaxed">
-            {experience.description.map((point, i) => (
+            {points.map((point, i) => (
               <li key={i}>{point}</li>
             ))}
           </ul>
