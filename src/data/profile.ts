@@ -97,7 +97,7 @@ export const PROFILE: ProfileData = {
     },
   },
   social: {
-    github: "https://github.com/AlbarDoang",
+    github: "https://github.com/albar-syahrurrachman",
     linkedin: "https://www.linkedin.com/in/albar-syahrurrachman-3a4474454",
   },
   siteUrl: SITE_URL,

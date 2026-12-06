@@ -42,7 +42,7 @@ export const PROJECTS: Project[] = [
     links: {
       demo: undefined, // TODO: Isi URL demo jika tersedia
       apk: undefined, // TODO: Isi URL unduh APK jika tersedia
-      repo: undefined, // TODO: Isi URL repositori GitHub jika tersedia
+      repo: undefined, // TODO: Isi URL repositori GitHub jika tersedia (mis. https://github.com/albar-syahrurrachman/<nama-repo>)
     },
     content: {
       id: {
