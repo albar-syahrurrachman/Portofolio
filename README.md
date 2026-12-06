@@ -7,7 +7,7 @@ Multilingual interactive developer portfolio built with Next.js App Router, Type
   <img src="https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/License-TODO-lightgrey?style=flat-square" alt="License" />
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" />
 </p>
 
 ## Key Features
@@ -72,4 +72,4 @@ portofolio/
 
 ## License
 
-**TODO:** Add a `LICENSE` file (e.g., MIT).
+Licensed under the [MIT License](LICENSE).
