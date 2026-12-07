@@ -42,18 +42,17 @@ export const PROJECTS: Project[] = [
     links: {
       demo: undefined, // TODO: Isi URL demo jika tersedia
       apk: undefined, // TODO: Isi URL unduh APK jika tersedia
-      repo: undefined, // TODO: Isi URL repositori GitHub jika tersedia (mis. https://github.com/albar-syahrurrachman/<nama-repo>)
+      repo: "https://github.com/albar-syahrurrachman/trolia",
     },
     content: {
       id: {
         category: "Marketplace & Pengantaran",
         title: "Trolia",
-        summary:
-          "Marketplace dan sistem pengantaran gas serta air minum berbasis backend Laravel dan aplikasi mobile Flutter.",
+        summary: "Platform grocery dan marketplace online.",
         overview:
-          "Trolia merupakan platform marketplace yang dirancang untuk mempermudah pemesanan dan pengantaran kebutuhan harian berupa gas dan air minum, menghubungkan aplikasi mobile pelanggan dengan backend terstruktur.",
+          "Platform grocery dan marketplace online yang dirancang untuk mempermudah pemesanan dan pengantaran kebutuhan harian, menghubungkan aplikasi mobile dengan backend terstruktur.",
         problem:
-          "Proses pemesanan gas dan air minum secara konvensional sering kali tidak tercatat dengan rapi dan menyulitkan pelacakan pesanan antara pelanggan dan penyedia.",
+          "Proses pemesanan belanja grocery dan kebutuhan harian secara konvensional sering kali tidak tercatat dengan rapi dan menyulitkan pelacakan pesanan antara pelanggan dan penyedia.",
         solution:
           "Membangun sistem end-to-end dengan backend Laravel untuk pengelolaan pesanan dan RESTful API, serta aplikasi mobile lintas platform menggunakan Flutter.",
         architecture:
@@ -70,12 +69,11 @@ export const PROJECTS: Project[] = [
       en: {
         category: "Marketplace & Delivery",
         title: "Trolia",
-        summary:
-          "A gas and drinking water delivery marketplace built with a Laravel backend and a Flutter mobile application.",
+        summary: "Online grocery and marketplace platform.",
         overview:
-          "Trolia is a marketplace platform designed to streamline ordering and delivery of daily essentials such as gas and drinking water, connecting a mobile client with a structured backend.",
+          "Online grocery and marketplace platform designed to streamline ordering and delivery of daily essentials, connecting a mobile client with a structured backend.",
         problem:
-          "Conventional gas and water ordering often lacks structured record-keeping and clear order tracking between customers and distributors.",
+          "Conventional grocery and daily essentials ordering often lacks structured record-keeping and clear order tracking between customers and distributors.",
         solution:
           "Built an end-to-end system featuring a Laravel backend for order management and RESTful APIs paired with a cross-platform Flutter mobile application.",
         architecture:
@@ -100,7 +98,7 @@ export const PROJECTS: Project[] = [
     links: {
       demo: undefined,
       apk: undefined,
-      repo: undefined,
+      repo: "https://github.com/albar-syahrurrachman/Koperasi-GAS",
     },
     content: {
       id: {
