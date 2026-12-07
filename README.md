@@ -1,27 +1,27 @@
 # Personal Portfolio Website
 
-Multilingual interactive developer portfolio built with Next.js App Router, TypeScript, Tailwind CSS, and MDX.
+Personal portfolio website, bilingual (ID/EN) with dark mode.
 
 <p>
   <img src="https://img.shields.io/badge/Next.js-16.2-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
   <img src="https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" />
+  <img src="https://img.shields.io/badge/License-TODO-lightgrey?style=flat-square" alt="License" />
 </p>
 
 ## Key Features
 
-- **Internationalization (`next-intl`):** Localized routing (`[locale]`) with English (`en.json`) and Indonesian (`id.json`) message dictionaries.
-- **Smooth Animations & Scrolling:** Powered by GSAP (`@gsap/react`), Framer Motion (`motion`), Lenis smooth scroll, and Splide carousels.
-- **MDX Content Support:** Renders rich project/blog content using `next-mdx-remote` and `gray-matter`.
-- **Theme Switching & Accessible UI:** Dark/light theme support (`next-themes`) and Radix UI primitives.
-- **Contact Form & SEO:** Validated contact API (`zod` + `resend`), dynamic `robots.ts`, and `sitemap.ts`.
+- **Bilingual Support (ID/EN):** Localized routing (`[locale]`) powered by `next-intl` with Indonesian (`id.json`) and English (`en.json`) dictionaries.
+- **Dark & Light Mode:** Theme switching implemented with `next-themes` and Tailwind CSS.
+- **Smooth Animations & Scrolling:** Interactive motion and scroll transitions using GSAP (`@gsap/react`), Motion (`motion`), Lenis, and Splide carousels.
+- **MDX Project & Content Rendering:** Structured project showcases and MDX content rendered via `next-mdx-remote` and `gray-matter`.
+- **Contact API & SEO:** Validated contact form endpoint (`zod` + `resend`) alongside dynamic `robots.ts` and `sitemap.ts`.
 
 ## Tech Stack
 
 - **Framework:** Next.js `16.2.2`, React `19.2.4`, TypeScript `^5`
-- **Styling & UI:** Tailwind CSS, Sass, Radix UI, Lucide Icons, React Icons
+- **Styling & UI:** Tailwind CSS `^3.4`, Sass, Radix UI, Lucide Icons, React Icons
 - **Animation & Content:** GSAP, Motion, Lenis, `next-intl`, `next-mdx-remote`
 - **Email & Validation:** Resend, Zod
 
@@ -29,12 +29,20 @@ Multilingual interactive developer portfolio built with Next.js App Router, Type
 
 ![Portfolio Web Preview](docs/screenshots/web-landing.png)
 
-## Installation & Running
+> **TODO:** Add dark mode and project detail screenshots in `docs/screenshots/*.png`.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js `>= 20` and npm
+
+### Installation & Running
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/albar-syahrurrachman/portofolio.git
-   cd portofolio
+   git clone https://github.com/albar-syahrurrachman/Portofolio.git
+   cd Portofolio
    ```
 2. Install dependencies:
    ```bash
@@ -44,11 +52,12 @@ Multilingual interactive developer portfolio built with Next.js App Router, Type
    ```bash
    cp .env.example .env.local
    ```
+   Update `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, and optional analytics variables in `.env.local`.
 4. Start the development server:
    ```bash
    npm run dev
    ```
-5. Build for production:
+5. Build and run for production:
    ```bash
    npm run build
    npm start
@@ -58,18 +67,26 @@ Multilingual interactive developer portfolio built with Next.js App Router, Type
 
 ```text
 portofolio/
-├── messages/        # i18n translation files (en.json, id.json)
-├── public/          # Static assets
+├── docs/
+│   └── screenshots/     # Documentation screenshots
+├── messages/            # i18n translation files (en.json, id.json)
+├── public/              # Static assets
 ├── src/
-│   ├── app/         # Next.js App Router ([locale], api, robots, sitemap)
-│   ├── components/  # Reusable UI & animated sections
-│   ├── content/     # MDX content
-│   ├── data/        # Structured portfolio data
-│   └── i18n/        # next-intl configuration
+│   ├── app/             # Next.js App Router ([locale], api, robots, sitemap)
+│   ├── components/      # Reusable UI & animated sections
+│   ├── content/         # MDX content
+│   ├── data/            # Structured portfolio data
+│   └── i18n/            # next-intl configuration
 ├── .env.example
 └── package.json
 ```
 
+## Author
+
+- **Albar Syahrurrachman**
+- Portfolio: https://albar-portofolio.netlify.app
+- LinkedIn: https://www.linkedin.com/in/albar-syahrurrachman-3a4474454
+
 ## License
 
-Licensed under the [MIT License](LICENSE).
+TODO: add a license
